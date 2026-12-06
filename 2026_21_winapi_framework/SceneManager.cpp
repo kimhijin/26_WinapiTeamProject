@@ -1,8 +1,11 @@
 #include "pch.h"
 #include "SceneManager.h"
 #include "CollisionManager.h"
+#include "GameScene.h"
 void SceneManager::Init()
 {
+	RegisterScene<GameScene>(L"GameScene");
+	LoadScene(L"GameScene");
 }
 
 void SceneManager::LoadScene(const wstring& sceneName)
