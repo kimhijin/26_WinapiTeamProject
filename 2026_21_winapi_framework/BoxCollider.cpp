@@ -15,3 +15,14 @@ Vector2 BoxCollider::GetSize() const
 		return m_size;
 	return GetOwner()->GetSize();
 }
+
+bool BoxCollider::IsPointInside(Vector2 point)
+{
+	Vector2 size = GetSize();
+	Vector2 pos = GetOwner()->GetPos();
+	return point.x >= pos.x - (size.x/2) &&
+		point.x <= pos.x + (size.x / 2) &&
+		point.y >= pos.y - (size.y / 2) &&
+		point.y <= pos.y + (size.y / 2);
+}
+

@@ -10,8 +10,6 @@ void Scene::Update()
 {
 	for (auto& layer : m_objects)
 	{
-		//for (Object* obj : layer)
-		//	obj->Update();
 		for(size_t i =0;i<layer.size();++i)
 		{
 			Object* obj = layer[i].get();
@@ -33,8 +31,6 @@ void Scene::Render(HDC hdc)
 		};
 	for (auto& layer : m_objects)
 	{
-		//for (Object* obj : layer)
-		//std::sort(); // introSort.
 		if(!std::is_sorted(layer.begin(), layer.end(), byZ))
 			std::stable_sort(layer.begin(), layer.end(), byZ);
 		for(auto& obj : layer)

@@ -31,6 +31,7 @@ void Object::ComponentFixedUpdate(float dt)
 		comp->FixedUpdate(dt);
 }
 
+
 //void Object::Render(HDC hdc)
 //{
 //	Utils::DrawRect(hdc, m_pos, m_size);

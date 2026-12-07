@@ -4,7 +4,7 @@
 class Rigidbody : public Component
 {
 public:
-	void FixedUpdate(float dt) override;   // 물리 계산 (1/60초마다)
+	virtual void FixedUpdate(float dt) override;   // 물리 계산 (1/60초마다)
 public:
 	// 계속 미는 힘 - 
 	void AddForce(Vector2 force) { m_force += force; }
@@ -34,7 +34,7 @@ public:
 	// 바닥에 서 있나. CollisionManager::Resolve 
 	void SetGrounded(bool grounded) { m_grounded = grounded; }
 	bool IsGrounded() const { return m_grounded; }
-private:
+protected:
 	Vector2  m_force;                          // 이번 틱에 모인 힘
 	Vector2  m_velocity;                       // 속도 
 	Vector2  m_maxVelocity = { 1000.f, 1000.f };

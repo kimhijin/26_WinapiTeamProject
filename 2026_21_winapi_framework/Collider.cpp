@@ -57,3 +57,4 @@ float Collider::GetAngle() const
 {
 	return GetOwner()->GetAngle();
 }
+

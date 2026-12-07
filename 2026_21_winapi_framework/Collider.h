@@ -25,6 +25,7 @@ public:
 	static void ToggleShow() { m_show = !m_show; }
 	void SetTrigger(bool trigger) { m_trigger = trigger; }
 	bool IsTrigger() const { return m_trigger; }
+	virtual bool IsPointInside(Vector2 point) = 0;	
 private:
 	bool m_trigger = false;
 	int m_touchCount = 0;
@@ -34,3 +35,4 @@ private:
 	ColliderType m_type;
 	Vector2 m_offset;
 };
+

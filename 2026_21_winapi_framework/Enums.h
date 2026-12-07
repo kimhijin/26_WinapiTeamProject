@@ -5,9 +5,10 @@ enum class Layer
 	Default,
 	Enemy,
 	Player,
-	PlayerBullet,
 	EnemyBullet,
 	Effect,
+	Caster,
+	Obstacle,
 	END
 };
 

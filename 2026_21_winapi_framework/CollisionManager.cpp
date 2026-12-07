@@ -265,6 +265,33 @@ void CollisionManager::Unregister(Collider* collider)
 			other->GetOwner()->OnCollisionExit(collider);
 	}
 }
+bool CollisionManager::Raycast(Vector2 point, Vector2 direction, float distance, Layer castLayer, CastInfo& castInfo)
+{
+	float step = 10; 
+	int count = (int)(distance / step) + 1;
+
+	for (int i = 0; i < count; i++)
+	{
+		float curDis = i * step;
+
+		if (curDis > distance)
+			break;
+
+		Vector2 checkP = point + direction * curDis;
+
+		for (auto& col : m_byLayer[(UINT)castLayer])
+		{
+			if (col->IsPointInside(checkP))
+			{
+				castInfo.col = col;
+				castInfo.point = checkP;
+				castInfo.length = curDis;
+				return true;
+			}
+		}
+	}
+	return false;
+}
 bool CollisionManager::IsOverlap(const Collider* a, const Collider* b) const
 {
 	// 사각형-원 한 가지 순서로 맞춘다

@@ -53,6 +53,27 @@
     <Filter Include="Engine\06. Component\Collider">
       <UniqueIdentifier>{34265547-26dc-4bdf-a9bd-19479adac58a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Test">
+      <UniqueIdentifier>{5066fdba-a587-46b7-9d0a-174f87963eeb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Test\Scene">
+      <UniqueIdentifier>{60d5fab9-ddb2-4a61-b41c-06056614ccad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Objects">
+      <UniqueIdentifier>{d86f9efd-3334-46e3-96b6-008205b9479c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Component">
+      <UniqueIdentifier>{280a389d-4f4e-4f38-b0f9-bc8064f6fc4e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Component\Physics">
+      <UniqueIdentifier>{f420332c-1391-4c78-a17b-a57ba6dd60f5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\99.Headers">
+      <UniqueIdentifier>{12f146b9-61c6-4d65-93d4-8411134d560b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Test\Object">
+      <UniqueIdentifier>{3d828f1e-863b-4d3c-9a91-ca8222b77d76}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_21_winapi_framework.h">
@@ -139,6 +160,21 @@
     <ClInclude Include="SoundManager.h">
       <Filter>Engine\02. Manager</Filter>
     </ClInclude>
+    <ClInclude Include="HjScene.h">
+      <Filter>Test\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Obstacle.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="RopeRigidbody.h">
+      <Filter>Game\Component\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="HitObject.h">
+      <Filter>Test\Object</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_21_winapi_framework.rc">
@@ -219,6 +255,21 @@
     </ClCompile>
     <ClCompile Include="SoundManager.cpp">
       <Filter>Engine\02. Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="HjScene.cpp">
+      <Filter>Test\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Obstacle.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="RopeRigidbody.cpp">
+      <Filter>Game\Component\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="HitObject.cpp">
+      <Filter>Test\Object</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

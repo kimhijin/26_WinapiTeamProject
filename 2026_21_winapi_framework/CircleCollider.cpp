@@ -14,3 +14,8 @@ float CircleCollider::GetRadius() const
         return m_radius;
     return GetOwner()->GetSize().x / 2.f;
 }
+
+bool CircleCollider::IsPointInside(Vector2 point)
+{
+    return Vector2::Distance(GetOwner()->GetPos(), point) <= GetRadius();
+}
