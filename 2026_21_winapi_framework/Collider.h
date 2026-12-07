@@ -2,7 +2,7 @@
 #include "Component.h"
 enum class ColliderType
 {
-	Box, Circle
+	Box, Circle, ReverseBox
 };
 
 class Collider : public Component
