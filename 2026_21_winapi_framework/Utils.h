@@ -50,7 +50,7 @@ namespace Utils
 		::DrawText(hdc, text.c_str(), text.length(), &rt, format);
 	}
 	// todo
-	void DrawTexture(HDC hdc, const Texture* tex, Vector2 pos, Vector2 size);
+	void DrawTexture(HDC hdc, const Texture* tex, Vector2 pos, Vector2 size, bool flipX = false);
 	void DrawTextureRotated(HDC hdc, const Texture* tex, Vector2 pos, Vector2 size, float deg);
 	void DrawAlpha(HDC hdc, Vector2 pos, Vector2 size, COLORREF color, BYTE alpha);
 	void DrawTextureAlpha(HDC hdc, const Texture* tex, Vector2 pos, Vector2 size, BYTE alpha);

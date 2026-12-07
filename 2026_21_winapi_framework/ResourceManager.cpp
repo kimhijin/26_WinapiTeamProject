@@ -50,6 +50,8 @@ Texture* ResourceManager::GetTexture(const wstring& key) const
 
 void ResourceManager::RegisterTextures()
 {
+	LoadTexture(L"Enemy", L"Texture\\Enemy.bmp");
+	LoadTexture(L"Tower", L"Texture\\Tower.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)

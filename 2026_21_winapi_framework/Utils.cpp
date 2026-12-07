@@ -3,13 +3,13 @@
 #include "Core.h"
 namespace Utils
 {
-	void DrawTexture(HDC hdc, const Texture* tex, Vector2 pos, Vector2 size)
+	void DrawTexture(HDC hdc, const Texture* tex, Vector2 pos, Vector2 size, bool flipX)
 	{
 		if (tex == nullptr)
 			return;
 		RECT rt = MakeRect(pos, size);
 		::TransparentBlt(hdc, rt.left, rt.top, rt.right - rt.left, rt.bottom - rt.top,
-			tex->GetTextureDC(), 0, 0, tex->GetWidth(), tex->GetHeight(), RGB(255, 0, 255));
+			tex->GetTextureDC(flipX), 0, 0, tex->GetWidth(), tex->GetHeight(), RGB(255, 0, 255));
 	}
 	void DrawTextureRotated(HDC hdc, const Texture* tex, Vector2 pos, Vector2 size, float deg)
 	{
