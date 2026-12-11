@@ -9,8 +9,8 @@ Bounds::Bounds()
 	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
 	Vector2 center = GET_SINGLE(Core)->GetCenterPoint();
 
-	float width = WINDOW_WIDTH * SCALE;
-	float height = WINDOW_HEIGHT * SCALE;
+	float width = WINDOW_WIDTH;
+	float height = WINDOW_HEIGHT ;
 	float wallSize = 50.f;
 
 	Vector2 positions[4] = {

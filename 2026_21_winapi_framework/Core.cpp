@@ -71,8 +71,8 @@ const Vector2 Core::GetCenterPoint() const
 	RECT rect;
 	::GetClientRect(m_hWnd, &rect);
 
-	int x = (rect.right - rect.left) / 2;
-	int y = (rect.bottom - rect.top) / 2;
+	int x = (rect.right / SCALE) / 2;
+	int y = (rect.bottom/SCALE) / 2;
 
 	return { x,y };
 }
