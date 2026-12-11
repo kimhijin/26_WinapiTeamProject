@@ -66,6 +66,16 @@ void Core::ReleaseBackBuffer()
 	::DeleteDC(m_hBackDC);
 	::DeleteObject(m_hBackBit);
 }
+const Vector2 Core::GetCenterPoint() const
+{
+	RECT rect;
+	::GetClientRect(m_hWnd, &rect);
+
+	int x = (rect.right - rect.left) / 2;
+	int y = (rect.bottom - rect.top) / 2;
+
+	return { x,y };
+}
 void Core::CreateBackBuffer()
 {
 	m_hBackBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);

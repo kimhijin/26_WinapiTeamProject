@@ -21,8 +21,8 @@ bool ReverseBoxCollider::IsPointInside(Vector2 point)
 {
 	Vector2 size = GetSize();
 	Vector2 pos = GetOwner()->GetPos();
-	return point.x <= pos.x - (size.x / 2) &&
-		point.x >= pos.x + (size.x / 2) &&
-		point.y <= pos.y - (size.y / 2) &&
+	return point.x <= pos.x - (size.x / 2) ||
+		point.x >= pos.x + (size.x / 2) ||
+		point.y <= pos.y - (size.y / 2) ||
 		point.y >= pos.y + (size.y / 2);
 }

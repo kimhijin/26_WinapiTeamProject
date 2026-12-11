@@ -190,6 +190,18 @@
     <ClInclude Include="GameScene.h">
       <Filter>Game\Scenes</Filter>
     </ClInclude>
+    <ClInclude Include="Bounds.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="IDamageable.h">
+      <Filter>Game\99.Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="DamageBlock.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="HealthModule.h">
+      <Filter>Game\Component</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_21_winapi_framework.rc">
@@ -297,6 +309,15 @@
     </ClCompile>
     <ClCompile Include="GameScene.cpp">
       <Filter>Game\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Bounds.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="DamageBlock.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthModule.cpp">
+      <Filter>Game\Component</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

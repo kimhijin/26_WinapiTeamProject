@@ -19,3 +19,8 @@ void HitObject::Render(HDC hdc)
 {
 	Utils::DrawRect(hdc, GetPos(), GetSize());
 }
+
+void HitObject::ApplyDamage(int damage)
+{
+	
+}

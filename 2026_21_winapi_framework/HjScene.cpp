@@ -3,6 +3,7 @@
 #include"Player.h"
 #include"Obstacle.h"
 #include"HitObject.h"
+#include "Bounds.h"
 
 #include"CollisionManager.h"
 
@@ -12,6 +13,8 @@ void HjScene::Init()
 	Object* obstacle = AddObject<Obstacle>(Layer::Obstacle);
 	Object* obstacle2 = AddObject<HitObject>(Layer::Obstacle);
 	Object* hitObj = AddObject<HitObject>(Layer::Obstacle);
+
+	Object* reverseBox = AddObject<Bounds>(Layer::DamageBlock);
 	obstacle->SetPos({ 300,100 });
 	obstacle->SetSize({ 50,50 });
 	obstacle2->SetPos({ 100,150 });
@@ -23,4 +26,6 @@ void HjScene::Init()
 
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Player, true);
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Obstacle, true);
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::DamageBlock, true);
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Obstacle, Layer::DamageBlock, true);
 }

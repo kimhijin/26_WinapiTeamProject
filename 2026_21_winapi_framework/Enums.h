@@ -5,6 +5,7 @@ enum class Layer
 	Default,
 	Enemy,
 	Player,
+	DamageBlock,
 	EnemyBullet,
 	Effect,
 	Caster,
