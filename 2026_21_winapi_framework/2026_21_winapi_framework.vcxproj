@@ -164,6 +164,7 @@
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="HealthModule.h" />
     <ClInclude Include="IDamageable.h" />
+    <ClInclude Include="GameSettings.h" />
     <ClInclude Include="Tower.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="framework.h" />
