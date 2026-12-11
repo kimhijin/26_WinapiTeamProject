@@ -153,6 +153,11 @@
     <ClInclude Include="Core.h" />
     <ClInclude Include="Defines.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="TankEnemy.h" />
+    <ClInclude Include="SniperEnemy.h" />
+    <ClInclude Include="SniperBullet.h" />
+    <ClInclude Include="BomberEnemy.h" />
+    <ClInclude Include="Explosion.h" />
     <ClInclude Include="EnemySpawner.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="Tower.h" />
@@ -190,6 +195,11 @@
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="Core.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="TankEnemy.cpp" />
+    <ClCompile Include="SniperEnemy.cpp" />
+    <ClCompile Include="SniperBullet.cpp" />
+    <ClCompile Include="BomberEnemy.cpp" />
+    <ClCompile Include="Explosion.cpp" />
     <ClCompile Include="EnemySpawner.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="Tower.cpp" />

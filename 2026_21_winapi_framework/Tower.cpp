@@ -25,10 +25,10 @@ void Tower::Render(HDC hdc)
 	Vector2 barSize = { size.x, 6.f };
 	Vector2 barPos = { pos.x, pos.y - size.y / 2.f - 8.f };
 	float ratio = (float)m_hp / (float)m_maxHp;
-	Utils::DrawAlpha(hdc, barPos, barSize, RGB(60, 60, 60), 255);
+	Utils::FillColorRect(hdc, barPos, barSize, RGB(60, 60, 60));
 	Vector2 fillSize = { barSize.x * ratio, barSize.y };
 	Vector2 fillPos = { barPos.x - (barSize.x - fillSize.x) / 2.f, barPos.y };
-	Utils::DrawAlpha(hdc, fillPos, fillSize, RGB(0, 200, 0), 255);
+	Utils::FillColorRect(hdc, fillPos, fillSize, RGB(0, 200, 0));
 
 	Vector2 textPos = { pos.x, pos.y + size.y / 2.f + 8.f };
 	Utils::DrawTextColorBox(hdc, textPos, { size.x, 16.f }, std::format(L"{}", m_hp));

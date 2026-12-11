@@ -181,6 +181,21 @@
     <ClInclude Include="Enemy.h">
       <Filter>Game\Objects</Filter>
     </ClInclude>
+    <ClInclude Include="TankEnemy.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="SniperEnemy.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="SniperBullet.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="BomberEnemy.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Explosion.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
     <ClInclude Include="EnemySpawner.h">
       <Filter>Game\Objects</Filter>
     </ClInclude>
@@ -287,6 +302,21 @@
       <Filter>Test\Object</Filter>
     </ClCompile>
     <ClCompile Include="Enemy.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="TankEnemy.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="SniperEnemy.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="SniperBullet.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="BomberEnemy.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Explosion.cpp">
       <Filter>Game\Objects</Filter>
     </ClCompile>
     <ClCompile Include="EnemySpawner.cpp">

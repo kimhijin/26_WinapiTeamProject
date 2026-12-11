@@ -1,6 +1,8 @@
 #pragma once
 #include "Object.h"
 class Tower;
+class Enemy;
+class Scene;
 // 타워 주변 링(minRadius ~ maxRadius) 안의 랜덤한 위치에 일정 간격으로 적을 생성한다.
 class EnemySpawner :
     public Object
@@ -18,6 +20,7 @@ public:
     }
 private:
     void Spawn();
+    Enemy* CreateRandomEnemy(Scene* scene);
     float RandomRange(float min, float max);
 private:
     Tower* m_target = nullptr;

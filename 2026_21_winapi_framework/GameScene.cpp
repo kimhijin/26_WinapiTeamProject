@@ -6,7 +6,10 @@
 
 void GameScene::Init()
 {
-	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Default, Layer::Enemy, true);
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Default, Layer::Enemy, true);		// 鸥况 - 利
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Default, Layer::EnemyBullet, true);	// 鸥况 - 历拜 藕券
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Effect, Layer::Default, true);		// 气惯 - 鸥况
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Effect, Layer::Enemy, true);		// 气惯 - 利
 
 	Tower* tower = AddObject<Tower>(Layer::Default);
 	tower->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });

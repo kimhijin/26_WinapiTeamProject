@@ -19,6 +19,14 @@ namespace Utils
 		RECT rt = MakeRect(pos, size);
 		::Rectangle(hdc, rt.left, rt.top, rt.right, rt.bottom);
 	}
+	// 단색 사각형 채우기 (테두리 없음)
+	inline void FillColorRect(HDC hdc, Vector2 pos, Vector2 size, COLORREF color)
+	{
+		RECT rt = MakeRect(pos, size);
+		HBRUSH brush = ::CreateSolidBrush(color);
+		::FillRect(hdc, &rt, brush);
+		::DeleteObject(brush);
+	}
 	// 타원
 	inline void DrawEllipse(HDC hdc, Vector2 pos, Vector2 size)
 	{
