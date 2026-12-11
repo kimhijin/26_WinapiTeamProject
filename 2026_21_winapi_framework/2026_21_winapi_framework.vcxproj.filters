@@ -77,6 +77,9 @@
     <Filter Include="Game\Scenes">
       <UniqueIdentifier>{11004888-b3a4-42ab-aa6e-9063c605479d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Objects\Enemies">
+      <UniqueIdentifier>{3564902c-eaef-41a1-8cdc-aa461548595f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_21_winapi_framework.h">
@@ -178,27 +181,6 @@
     <ClInclude Include="HitObject.h">
       <Filter>Test\Object</Filter>
     </ClInclude>
-    <ClInclude Include="Enemy.h">
-      <Filter>Game\Objects</Filter>
-    </ClInclude>
-    <ClInclude Include="TankEnemy.h">
-      <Filter>Game\Objects</Filter>
-    </ClInclude>
-    <ClInclude Include="SniperEnemy.h">
-      <Filter>Game\Objects</Filter>
-    </ClInclude>
-    <ClInclude Include="SniperBullet.h">
-      <Filter>Game\Objects</Filter>
-    </ClInclude>
-    <ClInclude Include="BomberEnemy.h">
-      <Filter>Game\Objects</Filter>
-    </ClInclude>
-    <ClInclude Include="Explosion.h">
-      <Filter>Game\Objects</Filter>
-    </ClInclude>
-    <ClInclude Include="EnemySpawner.h">
-      <Filter>Game\Objects</Filter>
-    </ClInclude>
     <ClInclude Include="Tower.h">
       <Filter>Game\Objects</Filter>
     </ClInclude>
@@ -216,6 +198,27 @@
     </ClInclude>
     <ClInclude Include="HealthModule.h">
       <Filter>Game\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="TankEnemy.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="SniperBullet.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="SniperEnemy.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="Explosion.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemySpawner.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="BomberEnemy.h">
+      <Filter>Game\Objects\Enemies</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -313,27 +316,6 @@
     <ClCompile Include="HitObject.cpp">
       <Filter>Test\Object</Filter>
     </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>Game\Objects</Filter>
-    </ClCompile>
-    <ClCompile Include="TankEnemy.cpp">
-      <Filter>Game\Objects</Filter>
-    </ClCompile>
-    <ClCompile Include="SniperEnemy.cpp">
-      <Filter>Game\Objects</Filter>
-    </ClCompile>
-    <ClCompile Include="SniperBullet.cpp">
-      <Filter>Game\Objects</Filter>
-    </ClCompile>
-    <ClCompile Include="BomberEnemy.cpp">
-      <Filter>Game\Objects</Filter>
-    </ClCompile>
-    <ClCompile Include="Explosion.cpp">
-      <Filter>Game\Objects</Filter>
-    </ClCompile>
-    <ClCompile Include="EnemySpawner.cpp">
-      <Filter>Game\Objects</Filter>
-    </ClCompile>
     <ClCompile Include="Tower.cpp">
       <Filter>Game\Objects</Filter>
     </ClCompile>
@@ -348,6 +330,27 @@
     </ClCompile>
     <ClCompile Include="HealthModule.cpp">
       <Filter>Game\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="SniperBullet.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="SniperEnemy.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="TankEnemy.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="Explosion.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemySpawner.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="BomberEnemy.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
