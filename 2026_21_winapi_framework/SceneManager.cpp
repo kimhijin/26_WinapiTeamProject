@@ -2,10 +2,12 @@
 #include "SceneManager.h"
 #include "CollisionManager.h"
 #include "GameScene.h"
+#include "HjScene.h"
 void SceneManager::Init()
 {
 	RegisterScene<GameScene>(L"GameScene");
-	LoadScene(L"GameScene");
+	RegisterScene<HjScene>(L"HjScene");
+	LoadScene(L"HjScene");
 }
 
 void SceneManager::LoadScene(const wstring& sceneName)

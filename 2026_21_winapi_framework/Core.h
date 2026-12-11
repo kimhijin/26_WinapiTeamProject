@@ -14,6 +14,8 @@ private:
 	void CreateBackBuffer();
 	void ReleaseBackBuffer();
 public:
+	const Vector2 GetCenterPoint() const;
+public:
 	HWND GetHwnd() const { return m_hWnd; }
 	HDC  GetMainDC() const { return m_hDC; }
 	void SetSubHwnd(HWND hWnd)

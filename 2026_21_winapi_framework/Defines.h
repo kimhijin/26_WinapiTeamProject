@@ -27,8 +27,8 @@ constexpr int MAIN_OFFSET = SUB_WIDTH + SUB_GAP;
 //constexpr int WINDOW_WIDTH = 1280;
 //constexpr int WINDOW_HEIGHT = 720;
 
-constexpr int TILE = 32;
-constexpr int WINDOW_WIDTH = TILE * 20; 
+constexpr int TILE = 20;
+constexpr int WINDOW_WIDTH = TILE * 30; 
 constexpr int WINDOW_HEIGHT = WINDOW_WIDTH * 9 / 16;
 constexpr int SCALE = 2;
 constexpr float FIXED_DT = 1.f / 60.f;
