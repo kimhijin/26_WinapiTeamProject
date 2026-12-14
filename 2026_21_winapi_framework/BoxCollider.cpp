@@ -26,3 +26,14 @@ bool BoxCollider::IsPointInside(Vector2 point)
 		point.y <= pos.y + (size.y / 2);
 }
 
+
+Vector2 BoxCollider::GetNormal(Vector2 point) const
+{
+	Vector2 d = point - GetOwner()->GetPos();
+	Vector2 half = GetSize() / 2.f;
+	float nx = d.x / half.x;
+	float ny = d.y / half.y;
+	if (std::fabs(nx) > std::fabs(ny))
+		return { nx > 0.f ? 1.f : -1.f, 0.f };
+	return { 0.f, ny > 0.f ? 1.f : -1.f };
+}

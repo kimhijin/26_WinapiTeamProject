@@ -5,7 +5,7 @@ struct CastInfo
 public:
 	Vector2 point;
 	float length;
-	Vector2 localPoint;//계속 따라갈때 쓸 용도
+	Vector2 normal;
 	Collider* col;
 };
 

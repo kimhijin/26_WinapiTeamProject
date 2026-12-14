@@ -25,7 +25,9 @@ public:
 	static void ToggleShow() { m_show = !m_show; }
 	void SetTrigger(bool trigger) { m_trigger = trigger; }
 	bool IsTrigger() const { return m_trigger; }
-	virtual bool IsPointInside(Vector2 point) = 0;	
+	virtual bool IsPointInside(Vector2 point) = 0;
+	// point 쪽 표면의 바깥 방향 법선 (길이 1)
+	virtual Vector2 GetNormal(Vector2 point) const = 0;	
 public:
 	void SetRatio(int ratio) { m_ratio = ratio; }
 protected:

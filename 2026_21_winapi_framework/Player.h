@@ -15,6 +15,7 @@ public:
 private:
 	void PlayerMove();
 	void RopeControl();
+	void OnCollisionEnter(Collider* other) override;
 private:
 	RopeRigidbody* m_ropeRb;
 	SkillControl* m_skillCtr;
