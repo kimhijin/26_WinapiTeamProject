@@ -8,6 +8,5 @@ TankEnemy::TankEnemy()
 
 void TankEnemy::Knockback(Vector2 velocity)
 {
-	// 무거우니까 40% 만 밀린다
 	Enemy::Knockback(velocity * 0.4f);
 }

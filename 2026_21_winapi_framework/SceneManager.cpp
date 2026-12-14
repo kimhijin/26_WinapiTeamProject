@@ -7,7 +7,8 @@ void SceneManager::Init()
 {
 	RegisterScene<GameScene>(L"GameScene");
 	RegisterScene<HjScene>(L"HjScene");
-	LoadScene(L"HjScene");
+	//LoadScene(L"HjScene");
+	LoadScene(L"GameScene");
 }
 
 void SceneManager::LoadScene(const wstring& sceneName)

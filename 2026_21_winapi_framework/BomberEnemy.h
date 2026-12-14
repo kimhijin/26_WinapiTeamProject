@@ -17,7 +17,7 @@ protected:
 private:
     void Explode();
 private:
-    bool m_armed = false;          // 점화되었나 (밀쳐졌나)
+    bool m_armed = false;          // 점화되었나
     float m_fuseTime = 1.5f;       // 점화 후 폭발까지 시간
     float m_fuseTimer = 0.f;
     float m_explosionRadius = 60.f;

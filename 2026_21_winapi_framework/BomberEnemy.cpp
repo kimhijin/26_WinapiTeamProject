@@ -12,7 +12,7 @@ BomberEnemy::BomberEnemy()
 
 void BomberEnemy::Update()
 {
-	Enemy::Update();   // 넉백, 추적 같은 공통 처리는 부모에게 맡긴다
+	Enemy::Update();
 
 	if (!m_armed || IsDead())
 		return;
@@ -24,7 +24,7 @@ void BomberEnemy::Update()
 void BomberEnemy::Knockback(Vector2 velocity)
 {
 	Enemy::Knockback(velocity);
-	// 처음 밀쳐졌을 때만 점화 (이미 점화됐으면 타이머를 다시 늘리지 않음)
+	// 처음 밀쳐졌을 때만 점화
 	if (!m_armed)
 	{
 		m_armed = true;
@@ -34,7 +34,6 @@ void BomberEnemy::Knockback(Vector2 velocity)
 
 void BomberEnemy::Act(Vector2 dirToTarget)
 {
-	// 점화되면 더 이상 타워로 가지 않고 그 자리에서 터질 때까지 기다린다
 	if (m_armed)
 	{
 		m_rb->SetVelocity({});
@@ -45,7 +44,6 @@ void BomberEnemy::Act(Vector2 dirToTarget)
 
 void BomberEnemy::OnReachTower(Tower* tower)
 {
-	// 타워에 닿으면 바로 폭발. 타워 데미지도 폭발이 준다
 	Explode();
 }
 
@@ -72,7 +70,7 @@ void BomberEnemy::Render(HDC hdc)
 		return;
 	}
 
-	// 점화 상태: 폭발 범위를 빨간 원으로 보여 주고, 0.1초마다 깜빡인다
+	// 점화 상태
 	{
 		GDISelector pen(hdc, PenType::Red);
 		GDISelector brush(hdc, BrushType::Hollow);
