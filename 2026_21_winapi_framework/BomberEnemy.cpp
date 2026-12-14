@@ -21,9 +21,9 @@ void BomberEnemy::Update()
 		Explode();
 }
 
-void BomberEnemy::Knockback(Vector2 velocity)
+void BomberEnemy::Knockback(Vector2 impulse)
 {
-	Enemy::Knockback(velocity);
+	Enemy::Knockback(impulse);
 	// 처음 밀쳐졌을 때만 점화
 	if (!m_armed)
 	{

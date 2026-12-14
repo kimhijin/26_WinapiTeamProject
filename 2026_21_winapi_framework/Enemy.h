@@ -20,9 +20,9 @@ public:
     void SetTarget(Tower* target) { m_target = target; }
     void SetSpeed(float speed) { m_speed = speed; }
     void ApplyDamage(int damage) override;
-    // 밀쳐내기: velocity 속도로 튕겨 나가고 잠시 스스로 못 움직인다.
+    // 밀쳐내기: impulse 만큼 튕겨 나가고(무거울수록 덜 밀림) 잠시 스스로 못 움직인다.
     // 플레이어 공격 등 "미는 쪽"에서 호출한다.
-    virtual void Knockback(Vector2 velocity);
+    virtual void Knockback(Vector2 impulse);
     bool IsKnockback() const { return m_knockbackTimer > 0.f; }
 protected:
     // 자식 생성자에서 종류별 능력치를 한 번에 정한다
@@ -41,4 +41,6 @@ protected:
     HealthModule* m_health = nullptr;
     int m_damage = 10;
     float m_knockbackTimer = 0.f;
+    float m_knockbackTime = 0.4f;   // 밀려나는 동안 스스로 못 움직이는 시간
+    float m_knockbackDrag = 5.f;    // 밀려나는 동안 켜 둘 공기저항
 };

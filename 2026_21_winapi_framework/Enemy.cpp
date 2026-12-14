@@ -6,12 +6,6 @@
 #include "ResourceManager.h"
 #include "HealthModule.h"
 
-namespace
-{
-	constexpr float KNOCKBACK_TIME = 0.4f;	// 밀려나는 동안 스스로 못 움직이는 시간
-	constexpr float KNOCKBACK_DECAY = 5.f;	// 밀려난 속도가 줄어드는 빠르기
-}
-
 Enemy::Enemy()
 {
 	m_rb = AddComponent<Rigidbody>();
@@ -40,10 +34,12 @@ void Enemy::SetStats(const wstring& texKey, Vector2 size, int maxHp, float speed
 
 void Enemy::Update()
 {
+	// 밀려나는 중: 스스로 움직이지 않는다. 감속은 Rigidbody 의 공기저항이 해 준다
 	if (m_knockbackTimer > 0.f)
 	{
 		m_knockbackTimer -= fDT;
-		m_rb->SetVelocity(m_rb->GetVelocity() * std::exp(-KNOCKBACK_DECAY * fDT));
+		if (m_knockbackTimer <= 0.f)
+			m_rb->SetAirDrag(0.f);	// 끝나면 다시 끈다 (켜 두면 평소 이동 속도도 깎임)
 		return;
 	}
 
@@ -67,10 +63,11 @@ void Enemy::Act(Vector2 dirToTarget)
 	m_rb->SetVelocity(dirToTarget * m_speed);
 }
 
-void Enemy::Knockback(Vector2 velocity)
+void Enemy::Knockback(Vector2 impulse)
 {
-	m_rb->SetVelocity(velocity);
-	m_knockbackTimer = KNOCKBACK_TIME;
+	m_rb->AddImpulse(impulse);			// 속도 += impulse / 질량
+	m_rb->SetAirDrag(m_knockbackDrag);
+	m_knockbackTimer = m_knockbackTime;
 }
 
 void Enemy::OnCollisionEnter(Collider* other)

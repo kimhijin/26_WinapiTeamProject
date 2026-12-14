@@ -10,7 +10,7 @@ public:
     BomberEnemy();
     void Update() override;
     void Render(HDC hdc) override;
-    void Knockback(Vector2 velocity) override;
+    void Knockback(Vector2 impulse) override;
 protected:
     void Act(Vector2 dirToTarget) override;
     void OnReachTower(Tower* tower) override;

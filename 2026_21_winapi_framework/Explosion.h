@@ -1,7 +1,5 @@
 #pragma once
 #include "Object.h"
-// 폭발 이펙트 겸 공격 판정.
-// 생성되면 범위 안의 타워와 적에게 한 번씩 데미지를 주고, 잠깐 그려진 뒤 사라진다.
 class Explosion :
     public Object
 {
