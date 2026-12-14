@@ -2,6 +2,8 @@
 #include"Object.h"
 
 class RopeRigidbody;
+class SkillControl;
+struct CastInfo;
 class Player : public Object
 {
 public:
@@ -11,10 +13,12 @@ public:
 public:
 	void SetSpeed(float speed) { m_speed = speed; }
 private:
-	Vector2 m_lastDir;
+	void PlayerMove();
+	void RopeControl();
+private:
 	RopeRigidbody* m_ropeRb;
-	float m_dashCooldown = 1.f;
-	float m_dsTimer = 0.f; //대쉬 타이머
+	SkillControl* m_skillCtr;
+	CastInfo* m_ropeTargetInfo;
 	float m_speed = 20;
 };
 

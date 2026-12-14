@@ -1,4 +1,9 @@
 #pragma once
+enum class SkillType : BYTE
+{
+	Heavy =1,
+	Dash = 2,
+};
 enum class Layer
 {
 	BackGround,

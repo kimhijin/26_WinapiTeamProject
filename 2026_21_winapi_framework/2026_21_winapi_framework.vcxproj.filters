@@ -220,6 +220,12 @@
     <ClInclude Include="BomberEnemy.h">
       <Filter>Game\Objects\Enemies</Filter>
     </ClInclude>
+    <ClInclude Include="SkillControl.h">
+      <Filter>Game\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="GameSettings.h">
+      <Filter>Game\99.Headers</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_21_winapi_framework.rc">
@@ -351,6 +357,9 @@
     </ClCompile>
     <ClCompile Include="BomberEnemy.cpp">
       <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="SkillControl.cpp">
+      <Filter>Game\Component</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

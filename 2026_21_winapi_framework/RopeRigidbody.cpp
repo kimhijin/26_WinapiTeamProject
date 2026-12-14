@@ -73,3 +73,15 @@ Vector2 RopeRigidbody::GetRopeVelocity()
 	Vector2 playerPos = GetOwner()->GetPos();
     return (playerPos- m_ropePos);
 }
+
+void RopeRigidbody::MaxRopeLSetCurL()
+{
+	float ropeLength = GetRopeVelocity().Length();
+	SetRopeLength(std::max(0.1f, ropeLength));
+}
+
+void RopeRigidbody::DecreaseRopeLength()
+{
+	float ropeLength = GetRopeLength();
+	SetRopeLength(std::max(0.01f, ropeLength - fDT * 100));
+}

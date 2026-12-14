@@ -5,6 +5,7 @@ struct CastInfo
 public:
 	Vector2 point;
 	float length;
+	Vector2 localPoint;//계속 따라갈때 쓸 용도
 	Collider* col;
 };
 
@@ -47,7 +48,7 @@ private:
 
 	inline static float CONTACT_SLOP = 0.5f; // 떨림 방지로 0.5픽셀 ㅓㅎ용
 	inline static float CORRECTION = 0.8f;   // 튐 방지로 한번에 빼지말고 80%씩 빼기
-	inline static float BOUNCE_MIN_SPEED = 50.f; // 이보다 느리게 부딪히면 튕기지 않게해서 바닥 진동안하도록
+	inline static float BOUNCE_MIN_SPEED = 200.f; // 이보다 느리게 부딪히면 튕기지 않게해서 바닥 진동안하도록
 
 };
 

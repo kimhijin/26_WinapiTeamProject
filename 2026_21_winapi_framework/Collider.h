@@ -26,6 +26,10 @@ public:
 	void SetTrigger(bool trigger) { m_trigger = trigger; }
 	bool IsTrigger() const { return m_trigger; }
 	virtual bool IsPointInside(Vector2 point) = 0;	
+public:
+	void SetRatio(int ratio) { m_ratio = ratio; }
+protected:
+	UINT m_ratio = 1;
 private:
 	bool m_trigger = false;
 	int m_touchCount = 0;

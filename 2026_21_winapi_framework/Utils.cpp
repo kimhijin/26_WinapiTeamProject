@@ -82,4 +82,35 @@ namespace Utils
 		::AlphaBlend(hdc, rt.left, rt.top, w, h,
 					tempDC, 0,0, w, h, bf);
 	}
+
+	void DrawArc(HDC hdc, Vector2 center, float radius, float startRad, float sweepRad,
+		COLORREF color, int width)
+	{
+		if (sweepRad <= 0.01f)
+			return;
+
+		HPEN pen = ::CreatePen(PS_SOLID, width, color);
+		HPEN oldPen = (HPEN)::SelectObject(hdc, pen);
+		{
+			GDISelector brush(hdc, BrushType::Hollow);
+			Vector2 size = { radius * 2.f, radius * 2.f };
+
+			if (sweepRad >= 2.f * PI)
+			{
+				DrawEllipse(hdc, center, size);  
+			}
+			else
+			{
+				RECT rt = MakeRect(center, size);
+				Vector2 s = center + Vector2::FromAngle(startRad) * radius * 2;
+				Vector2 e = center + Vector2::FromAngle(startRad + sweepRad)* radius * 2;
+
+				::SetArcDirection(hdc, AD_CLOCKWISE);
+				::Arc(hdc, rt.left, rt.top, rt.right, rt.bottom,
+					(int)s.x, (int)s.y, (int)e.x, (int)e.y);
+			}
+		}
+		::SelectObject(hdc, oldPen);
+		::DeleteObject(pen);
+	}
 }

@@ -9,6 +9,7 @@ HitObject::HitObject()
 	m_rb = AddComponent<Rigidbody>();
 	AddComponent<CircleCollider>();
 	m_rb->SetUseGravity(false);
+	m_rb->SetBounce(0.5f);
 }
 
 void HitObject::Update()

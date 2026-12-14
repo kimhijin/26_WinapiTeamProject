@@ -86,6 +86,10 @@ void Enemy::OnReachTower(Tower* tower)
 	Destroy();
 }
 
+void Enemy::DrawHpBar(HDC hdc)
+{
+}
+
 void Enemy::TakeDamage(int damage)
 {
 	if (IsDead())

@@ -62,4 +62,6 @@ namespace Utils
 	void DrawTextureRotated(HDC hdc, const Texture* tex, Vector2 pos, Vector2 size, float deg);
 	void DrawAlpha(HDC hdc, Vector2 pos, Vector2 size, COLORREF color, BYTE alpha);
 	void DrawTextureAlpha(HDC hdc, const Texture* tex, Vector2 pos, Vector2 size, BYTE alpha);
+	void DrawArc(HDC hdc, Vector2 center, float radius, float startRad, float sweepRad,
+		COLORREF color, int width = 1);
 }
