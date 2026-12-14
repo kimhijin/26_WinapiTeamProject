@@ -286,8 +286,8 @@ bool CollisionManager::Raycast(Vector2 point, Vector2 direction, float distance,
 				Vector2 localPoint = checkP - col->GetCenter();
 				castInfo.col = col;
 				castInfo.point = checkP;
-				castInfo.localPoint = localPoint;
 				castInfo.length = curDis;
+				castInfo.normal = col->GetNormal(checkP);
 				return true;
 			}
 		}

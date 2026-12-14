@@ -5,6 +5,7 @@
 #include "CollisionManager.h"
 #include "GameSettings.h"
 #include "SkillControl.h"
+#include "Enemy.h"
 
 Player::Player()
 {
@@ -56,13 +57,13 @@ void Player::PlayerMove()
 	{
 		Vector2 dir = (Input::GetMousePos() - GetPos()).Normalized();
 		if (dir.LengthSquared() > 0.f && m_skillCtr->TryUse(SkillType::Dash))
-			m_ropeRb->AddImpulse(dir * PLAYER_DASH_POWER);
+			m_ropeRb->AddImpulse(dir * PLAYER_DASH_POWER * m_ropeRb->GetMass());
 	}
 
 	if (GET_KEYDOWN(Key::LSHIFT) && m_skillCtr->TryUse(SkillType::Heavy))
 		m_ropeRb->SetMass(PLAYER_WEIGHT_AMOUNT);
 	if (m_skillCtr->IsEndSkill(SkillType::Heavy))
-		m_ropeRb->SetMass(1.f);
+		m_ropeRb->SetMass(10.f);
 	if (GET_KEYDOWN(Key::SPACE) && m_ropeRb->IsGrounded())
 		m_ropeRb->AddImpulse({ 0,-500.f * m_ropeRb->GetMass() } );
 }
@@ -78,7 +79,7 @@ void Player::RopeControl()
 		CastInfo info;
 
 		bool canCast = GET_SINGLE(CollisionManager)
-			->Raycast(GetPos(), direction.Normalized(), length, Layer::Obstacle, info);
+			->Raycast(GetPos(), direction.Normalized(), 1000, Layer::Obstacle, info);
 
 		if (canCast)
 		{
@@ -93,4 +94,33 @@ void Player::RopeControl()
 
 	if (GET_KEY(Key::SPACE) && !m_ropeRb->IsGrounded() && m_ropeRb->GetIsRoping())
 		m_ropeRb->DecreaseRopeLength();
+}
+
+void Player::OnCollisionEnter(Collider* other)
+{
+	Enemy* enemy = dynamic_cast<Enemy*>(other->GetOwner());
+	if (enemy == nullptr || enemy->IsDead())
+		return;
+
+	Vector2 dir = (enemy->GetPos() - GetPos()).Normalized();
+
+	Vector2 vel = m_ropeRb->GetVelocity();
+	float approach = vel.Dot(dir);
+	if (approach < PLAYER_HIT_MIN_SPEED)
+		return;
+
+	float myMass = m_ropeRb->GetMass();
+	Rigidbody* enemyRb = enemy->GetComponent<Rigidbody>();
+	float enemyMass = enemyRb ? enemyRb->GetMass() : 1.f;
+	float total = myMass + enemyMass;
+	float e = PLAYER_HIT_BOUNCE;
+
+	float enemySpeed = e * (myMass / total) * approach ;
+	float myLoss = (enemyMass / total) * approach; 
+
+	enemy->Knockback(dir * enemySpeed);
+	m_ropeRb->SetVelocity(vel - dir * myLoss);
+
+	if (approach >= PLAYER_HITSTOP_SPEED)
+		Time::HitStop(0.05f);
 }
