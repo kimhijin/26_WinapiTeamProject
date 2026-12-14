@@ -4,6 +4,7 @@
 #include "Tower.h"
 #include "CircleCollider.h"
 #include "ResourceManager.h"
+#include "HealthModule.h"
 
 namespace
 {
@@ -21,6 +22,9 @@ Enemy::Enemy()
 	CircleCollider* collider = AddComponent<CircleCollider>();
 	collider->SetTrigger(true);
 
+	m_health = AddComponent<HealthModule>();
+	m_health->SetDeadEvent([this]() { Destroy(); });
+
 	// 기본 적 능력치. 자식 클래스는 자기 생성자에서 SetStats 로 덮어쓴다
 	SetStats(L"Enemy", { 32, 32 }, 3, 60.f, 10);
 }
@@ -29,14 +33,13 @@ void Enemy::SetStats(const wstring& texKey, Vector2 size, int maxHp, float speed
 {
 	m_tex = GET_SINGLE(ResourceManager)->GetTexture(texKey);
 	SetSize(size);
-	SetMaxHp(maxHp);
+	m_health->SetMaxHp(maxHp);
 	m_speed = speed;
 	m_damage = damage;
 }
 
 void Enemy::Update()
 {
-	// 밀려나는 중: 스스로 움직이지 않고, 밀린 속도가 점점 줄어든다
 	if (m_knockbackTimer > 0.f)
 	{
 		m_knockbackTimer -= fDT;
@@ -86,24 +89,25 @@ void Enemy::OnReachTower(Tower* tower)
 	Destroy();
 }
 
-void Enemy::TakeDamage(int damage)
+void Enemy::ApplyDamage(int damage)
 {
 	if (IsDead())
 		return;
-	m_hp -= damage;
-	if (m_hp <= 0)
-		Destroy();
+	m_health->ApplyDamage(damage);
 }
 
 void Enemy::Render(HDC hdc)
 {
 	Utils::DrawTexture(hdc, m_tex, GetPos(), GetSize(), m_flipX);
-	
-	//체력바
+	DrawHpBar(hdc);
+}
+
+void Enemy::DrawHpBar(HDC hdc)
+{
 	Vector2 size = GetSize();
 	Vector2 barSize = { size.x, 3.f };
 	Vector2 barPos = { GetPos().x, GetPos().y - size.y / 2.f - 5.f };
-	float ratio = std::max((float)m_hp / (float)m_maxHp, 0.f);
+	float ratio = (float)m_health->GetCurHp() / (float)m_health->GetMaxHp();
 	Vector2 fillSize = { barSize.x * ratio, barSize.y };
 	Vector2 fillPos = { barPos.x - (barSize.x - fillSize.x) / 2.f, barPos.y };
 	Utils::FillColorRect(hdc, barPos, barSize, RGB(60, 60, 60));

@@ -1,12 +1,11 @@
 #include "pch.h"
 #include "Explosion.h"
 #include "CircleCollider.h"
-#include "Enemy.h"
+#include "IDamageable.h"
 #include "Tower.h"
 
 Explosion::Explosion()
 {
-	// 반지름 0 = 크기의 절반. Init 에서 크기를 정하면 범위도 같이 정해진다
 	CircleCollider* collider = AddComponent<CircleCollider>();
 	collider->SetTrigger(true);
 }
@@ -26,14 +25,14 @@ void Explosion::Update()
 
 void Explosion::OnCollisionEnter(Collider* other)
 {
-	// Enter 는 상대마다 한 번만 불리니까 같은 대상에게 데미지가 두 번 들어가지 않는다
+	// 데미지 한 번만 들어가게
 	Object* target = other->GetOwner();
 	if (IsDead() || target->IsDead())
 		return;
 
-	if (Enemy* enemy = dynamic_cast<Enemy*>(target))
+	if (IDamageable* damageable = dynamic_cast<IDamageable*>(target))
 	{
-		enemy->TakeDamage(m_damage);
+		damageable->ApplyDamage(m_damage);
 		return;
 	}
 	if (Tower* tower = dynamic_cast<Tower*>(target))
@@ -42,7 +41,6 @@ void Explosion::OnCollisionEnter(Collider* other)
 
 void Explosion::Render(HDC hdc)
 {
-	// 처음 절반 동안 원이 커지고, 나머지 시간은 최대 크기로 유지
 	float t = std::min(m_timer / (m_duration * 0.5f), 1.f);
 	Vector2 size = GetSize() * t;
 

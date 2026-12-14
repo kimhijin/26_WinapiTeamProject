@@ -1,13 +1,15 @@
 #pragma once
 #include "Object.h"
+#include "IDamageable.h"
 class Rigidbody;
 class Tower;
 class Texture;
+class HealthModule;
 // 모든 적의 부모 클래스.
 // 공통 기능(체력, 타워 추적, 넉백, 타워 충돌, 렌더)은 여기서 처리하고
 // 종류마다 다른 부분은 가상 함수(Act, OnReachTower 등)를 자식이 재정의해서 바꾼다.
 class Enemy :
-    public Object
+    public Object, public IDamageable
 {
 public:
     Enemy();
@@ -17,9 +19,7 @@ public:
 public:
     void SetTarget(Tower* target) { m_target = target; }
     void SetSpeed(float speed) { m_speed = speed; }
-    void SetMaxHp(int maxHp) { m_maxHp = maxHp; m_hp = maxHp; }
-    void TakeDamage(int damage);
-    int  GetHp() const { return m_hp; }
+    void ApplyDamage(int damage) override;
     // 밀쳐내기: velocity 속도로 튕겨 나가고 잠시 스스로 못 움직인다.
     // 플레이어 공격 등 "미는 쪽"에서 호출한다.
     virtual void Knockback(Vector2 velocity);
@@ -38,8 +38,7 @@ protected:
     bool m_flipX = false;
     Tower* m_target = nullptr;
     float m_speed = 60.f;
-    int m_maxHp = 3;
-    int m_hp = 3;
+    HealthModule* m_health = nullptr;
     int m_damage = 10;
     float m_knockbackTimer = 0.f;
 };

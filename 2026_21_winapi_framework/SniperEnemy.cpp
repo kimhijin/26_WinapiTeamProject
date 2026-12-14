@@ -7,12 +7,21 @@
 
 SniperEnemy::SniperEnemy()
 {
-	SetStats(L"SniperEnemy", { 32, 32 }, 2, 0.f, 5);
+	SetStats(L"SniperEnemy", { 32, 32 }, 2, 45.f, 5);
 }
 
 void SniperEnemy::Act(Vector2 dirToTarget)
 {
-	// 제자리에서 조준만 한다
+	// 사거리 밖이면 부모처럼 타워로 다가가고, 조준은 처음부터 다시
+	float dist = (m_target->GetPos() - GetPos()).Length();
+	if (dist > m_range)
+	{
+		m_aimTimer = 0.f;
+		Enemy::Act(dirToTarget);
+		return;
+	}
+
+	// 사거리 안: 멈춰서 조준
 	m_rb->SetVelocity({});
 
 	m_aimTimer += fDT;
@@ -36,7 +45,7 @@ void SniperEnemy::Fire(Vector2 dir)
 
 void SniperEnemy::Render(HDC hdc)
 {
-	// 발사 직전에는 타워까지 빨간 조준선을 그려서 미리 알려 준다
+	// 발사 궤적
 	bool aiming = m_aimTimer >= m_fireInterval - m_aimLineTime;
 	if (m_target != nullptr && aiming && !IsKnockback())
 	{

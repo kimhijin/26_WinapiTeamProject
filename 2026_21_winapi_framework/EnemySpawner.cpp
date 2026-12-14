@@ -7,6 +7,8 @@
 #include "BomberEnemy.h"
 #include "Tower.h"
 
+constexpr float REST_TIME = 3.f;	// 웨이브 사이 쉬는 시간
+
 EnemySpawner::EnemySpawner()
 {
 	srand((unsigned int)time(nullptr));
@@ -18,11 +20,46 @@ void EnemySpawner::Update()
 		return;
 
 	m_timer += fDT;
+
+	// 쉬는 시간이 끝나면 다음 웨이브 시작
+	if (m_resting)
+	{
+		if (m_timer >= REST_TIME)
+			StartWave(m_wave + 1);
+		return;
+	}
+
 	if (m_timer >= m_interval)
 	{
 		m_timer -= m_interval;
 		Spawn();
+		// 이번 웨이브 수만큼 다 만들었으면 쉬는 시간으로
+		if (++m_spawned >= m_waveCount)
+		{
+			m_resting = true;
+			m_timer = 0.f;
+		}
 	}
+}
+
+// 난이도 설정
+void EnemySpawner::StartWave(int wave)
+{
+	m_wave = wave;
+	m_waveCount = 5 + (wave - 1) * 3;
+	m_interval = std::max(0.4f, 1.5f - (wave - 1) * 0.1f);
+	m_spawned = 0;
+	m_timer = 0.f;
+	m_resting = false;
+}
+
+void EnemySpawner::Render(HDC hdc)
+{
+	if (m_wave > 0)
+		Utils::DrawTextColorBox(hdc, { 40.f, 12.f }, { 80.f, 16.f }, std::format(L"WAVE {}", m_wave));
+	if (m_resting && m_target != nullptr && !m_target->IsBroken())
+		Utils::DrawTextColorBox(hdc, { WINDOW_WIDTH / 2.f, 40.f }, { 200.f, 16.f },
+			std::format(L"NEXT WAVE {}  ({})", m_wave + 1, (int)std::ceil(REST_TIME - m_timer)));
 }
 
 void EnemySpawner::Spawn()
@@ -36,28 +73,28 @@ void EnemySpawner::Spawn()
 	Vector2 pos = m_target->GetPos() + Vector2::FromAngle(angle) * radius;
 
 	Enemy* enemy = CreateRandomEnemy(scene);
-	// 저격수는 움직이지 않으니 화면 밖에 생기면 안 보이는 곳에서 계속 쏜다 -> 화면 안으로 당겨 놓는다
-	if (dynamic_cast<SniperEnemy*>(enemy) != nullptr)
-	{
-		constexpr float MARGIN = 24.f;
-		pos.x = std::clamp(pos.x, MARGIN, WINDOW_WIDTH - MARGIN);
-		pos.y = std::clamp(pos.y, MARGIN, WINDOW_HEIGHT - MARGIN);
-	}
 	enemy->SetPos(pos);
 	enemy->SetTarget(m_target);
 }
 
-// 확률에 따라 적 종류를 골라 생성한다. 자식 클래스 포인터를 Enemy* 로 받아(업캐스팅) 똑같이 다룬다
+// 가중치에 따라 적 종류를 골라 생성
 Enemy* EnemySpawner::CreateRandomEnemy(Scene* scene)
 {
-	int r = rand() % 100;	// 0 ~ 99
-	if (r < 45)
-		return scene->AddObject<Enemy>(Layer::Enemy);			// 45%
-	if (r < 65)
-		return scene->AddObject<TankEnemy>(Layer::Enemy);		// 20%
-	if (r < 80)
-		return scene->AddObject<SniperEnemy>(Layer::Enemy);	// 15%
-	return scene->AddObject<BomberEnemy>(Layer::Enemy);			// 20%
+	int basic = 45;
+	int tank = m_wave >= 2 ? 20 : 0;
+	int bomber = m_wave >= 3 ? 20 : 0;
+	int sniper = m_wave >= 4 ? 15 : 0;
+
+	int r = rand() % (basic + tank + bomber + sniper);
+	if (r < basic)
+		return scene->AddObject<Enemy>(Layer::Enemy);
+	r -= basic;
+	if (r < tank)
+		return scene->AddObject<TankEnemy>(Layer::Enemy);
+	r -= tank;
+	if (r < bomber)
+		return scene->AddObject<BomberEnemy>(Layer::Enemy);
+	return scene->AddObject<SniperEnemy>(Layer::Enemy);
 }
 
 float EnemySpawner::RandomRange(float min, float max)

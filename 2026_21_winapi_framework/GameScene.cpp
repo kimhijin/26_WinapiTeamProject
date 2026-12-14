@@ -13,10 +13,9 @@ void GameScene::Init()
 
 	Tower* tower = AddObject<Tower>(Layer::Default);
 	tower->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
-	tower->SetMaxHp(100);
+	tower->SetMaxHp(500);
 
 	EnemySpawner* spawner = AddObject<EnemySpawner>(Layer::Default);
 	spawner->SetTarget(tower);
-	spawner->SetInterval(1.5f);
 	spawner->SetSpawnRange(200.f, 300.f);
 }
