@@ -6,6 +6,7 @@
 #include "GameSettings.h"
 #include "SkillControl.h"
 #include "Enemy.h"
+#include "KeyBind.h"
 
 Player::Player()
 {
@@ -19,11 +20,11 @@ Player::Player()
 
 	m_skillCtr->SetSkill(SkillType::Heavy, PLAYER_WEIGHT_COOLDOWN, PLAYER_WEIGHT_DURATION, RGB(255, 80, 0), RGB(255, 80, 5));
 	m_skillCtr->SetSkill(SkillType::Dash, PLAYER_DASH_COOLDOWN, 0.f, RGB(0, 150, 255), RGB(0, 150, 250));
+	m_skillCtr->SetSkill(SkillType::Rope, 0.01f, PLAYER_ROPE_TIME, RGB(0, 150, 255), RGB(0, 150, 250));
 }
 
 void Player::Update()
 {
-	
 	PlayerMove();
 	RopeControl();
 
@@ -42,35 +43,35 @@ void Player::PlayerMove()
 {
 	Vector2 moveDir = { 0.f, 0.f };
 
-	if (GET_KEY(Key::W))
+	if (GET_KEY(KeyBind::GetBindKey(Action::Up)))
 		moveDir.y -= m_speed;
-	if (GET_KEY(Key::A))
+	if (GET_KEY(KeyBind::GetBindKey(Action::Left)))
 		moveDir.x -= m_speed;
-	if (GET_KEY(Key::S))
+	if (GET_KEY(KeyBind::GetBindKey(Action::Down)))
 		moveDir.y += m_speed;
-	if (GET_KEY(Key::D))
+	if (GET_KEY(KeyBind::GetBindKey(Action::Right)))
 		moveDir.x += m_speed;
 
 	m_ropeRb->AddForce(moveDir * m_ropeRb->GetMass());
 
-	if (GET_KEYDOWN(Key::RBUTTON))
+	if (GET_KEYDOWN(KeyBind::GetBindKey(Action::Dash)))
 	{
 		Vector2 dir = (Input::GetMousePos() - GetPos()).Normalized();
 		if (dir.LengthSquared() > 0.f && m_skillCtr->TryUse(SkillType::Dash))
 			m_ropeRb->AddImpulse(dir * PLAYER_DASH_POWER * m_ropeRb->GetMass());
 	}
 
-	if (GET_KEYDOWN(Key::LSHIFT) && m_skillCtr->TryUse(SkillType::Heavy))
+	if (GET_KEYDOWN(KeyBind::GetBindKey(Action::Heavy)) && m_skillCtr->TryUse(SkillType::Heavy))
 		m_ropeRb->SetMass(PLAYER_WEIGHT_AMOUNT);
 	if (m_skillCtr->IsEndSkill(SkillType::Heavy))
 		m_ropeRb->SetMass(10.f);
-	if (GET_KEYDOWN(Key::SPACE) && m_ropeRb->IsGrounded())
+	if (GET_KEYDOWN(KeyBind::GetBindKey(Action::Jump)) && m_ropeRb->IsGrounded())
 		m_ropeRb->AddImpulse({ 0,-500.f * m_ropeRb->GetMass() } );
 }
 
 void Player::RopeControl()
 {
-	if (GET_KEYDOWN(Key::LBUTTON))
+	if (GET_KEYDOWN(KeyBind::GetBindKey(Action::Rope)) && m_skillCtr->TryUse(SkillType::Rope))
 	{
 
 		Vector2 mousePos = Input::GetMousePos();
@@ -83,16 +84,21 @@ void Player::RopeControl()
 
 		if (canCast)
 		{
-			m_ropeTargetInfo = &info;
 			m_ropeRb->SetRopePos(info.point);
 			m_ropeRb->SetRopeLength(info.length);
 			m_ropeRb->SetIsRoping(true);
 		}
 	}
-	if (GET_KEYUP(Key::LBUTTON))
+	if (GET_KEYUP(KeyBind::GetBindKey(Action::Rope)))
+	{
+		m_skillCtr->ResetSkill(SkillType::Rope);
+		m_ropeRb->SetIsRoping(false);
+	}
+	if (GET_KEY(KeyBind::GetBindKey(Action::Rope)) && m_skillCtr->IsEndSkill(SkillType::Rope))
 		m_ropeRb->SetIsRoping(false);
 
-	if (GET_KEY(Key::SPACE) && !m_ropeRb->IsGrounded() && m_ropeRb->GetIsRoping())
+
+	if (GET_KEY(KeyBind::GetBindKey(Action::RopePull)) && !m_ropeRb->IsGrounded() && m_ropeRb->GetIsRoping())
 		m_ropeRb->DecreaseRopeLength();
 }
 
@@ -111,15 +117,15 @@ void Player::OnCollisionEnter(Collider* other)
 
 	float myMass = m_ropeRb->GetMass();
 	Rigidbody* enemyRb = enemy->GetComponent<Rigidbody>();
-	float enemyMass = enemyRb ? enemyRb->GetMass() : 1.f;
+	float enemyMass = enemyRb->GetMass();
 	float total = myMass + enemyMass;
 	float e = PLAYER_HIT_BOUNCE;
 
 	float enemySpeed = e * (myMass / total) * approach ;
-	float myLoss = (enemyMass / total) * approach; 
+	float playerSpeed = (enemyMass / total) * approach; 
 
 	enemy->Knockback(dir * enemySpeed);
-	m_ropeRb->SetVelocity(vel - dir * myLoss);
+	m_ropeRb->SetVelocity(vel - dir * playerSpeed);
 
 	if (approach >= PLAYER_HITSTOP_SPEED)
 		Time::HitStop(0.05f);

@@ -113,4 +113,16 @@ namespace Utils
 		::SelectObject(hdc, oldPen);
 		::DeleteObject(pen);
 	}
+
+	fs::path CalcOutPath()
+	{
+		wchar_t pathBuf[MAX_PATH] = {};
+		GetModuleFileName(nullptr, pathBuf, MAX_PATH);
+		return fs::path(pathBuf).parent_path().parent_path();
+	}
+	static fs::path outputPath = CalcOutPath();
+	const fs::path& GetOutputPath()
+	{
+		return outputPath;
+	}
 }

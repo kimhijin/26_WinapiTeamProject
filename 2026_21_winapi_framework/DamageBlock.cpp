@@ -19,15 +19,15 @@ void DamageBlock::OnCollisionEnter(Collider* other)
 {
     Enemy* enemy = dynamic_cast<Enemy*>(other->GetOwner());
     if (enemy == nullptr || enemy->IsDead() || !enemy->IsKnockback())
-        return;                                      // 날아온 적만 (이유는 아래)
+        return;                                      
 
     Rigidbody* eRb = enemy->GetComponent<Rigidbody>();
-    Vector2 v = eRb->GetVelocity();                   // ① 박기 직전 속도 (Trigger라 Resolve 안 거침)
+    Vector2 v = eRb->GetVelocity();              
     Vector2 normal = m_box->GetNormal(other->GetCenter());
 
-    float impact = -v.Dot(normal);                   // 벽으로 박은 세기
+    float impact = -v.Dot(normal);                   
     if (impact <= 0.f)
-        return;                                      // 벽에서 멀어지는 중이면 무시
+        return;                                     
 
     Vector2 reflected = v - normal * (2.f * v.Dot(normal));
     enemy->Knockback(reflected.Normalized() * WALL_BOUNCE_SPEED);

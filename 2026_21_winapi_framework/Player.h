@@ -19,7 +19,6 @@ private:
 private:
 	RopeRigidbody* m_ropeRb;
 	SkillControl* m_skillCtr;
-	CastInfo* m_ropeTargetInfo;
 	float m_speed = 20;
 };
 
