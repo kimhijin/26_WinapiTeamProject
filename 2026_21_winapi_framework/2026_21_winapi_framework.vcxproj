@@ -171,6 +171,7 @@
     <ClInclude Include="HealthModule.h" />
     <ClInclude Include="IDamageable.h" />
     <ClInclude Include="GameSettings.h" />
+    <ClInclude Include="Text.h" />
     <ClInclude Include="TitleScene.h" />
     <ClInclude Include="Tower.h" />
     <ClInclude Include="Enums.h" />
@@ -222,6 +223,7 @@
     <ClCompile Include="EnemySpawner.cpp" />
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="HealthModule.cpp" />
+    <ClCompile Include="Text.cpp" />
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="Tower.cpp" />
     <ClCompile Include="GDISelector.cpp" />

@@ -3,5 +3,7 @@
 class TitleScene :
     public Scene
 {
+public:
+    void Init() override;
 };
 

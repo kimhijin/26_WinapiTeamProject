@@ -29,6 +29,7 @@ enum class Layer
 	Effect,
 	Caster,
 	Obstacle,
+	UI,
 	END
 };
 
