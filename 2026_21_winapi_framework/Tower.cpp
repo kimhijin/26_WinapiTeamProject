@@ -15,6 +15,13 @@ void Tower::TakeDamage(int damage)
 	m_hp = std::max(m_hp - damage, 0);
 }
 
+void Tower::Heal(int amount)
+{
+	if (IsBroken())		// 이미 부서졌으면 게임 끝
+		return;
+	m_hp = std::min(m_hp + amount, m_maxHp);
+}
+
 void Tower::Render(HDC hdc)
 {
 	Vector2 pos = GetPos();

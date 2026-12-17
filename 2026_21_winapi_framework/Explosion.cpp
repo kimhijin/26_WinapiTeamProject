@@ -25,7 +25,6 @@ void Explosion::Update()
 
 void Explosion::OnCollisionEnter(Collider* other)
 {
-	// 데미지 한 번만 들어가게
 	Object* target = other->GetOwner();
 	if (IsDead() || target->IsDead())
 		return;

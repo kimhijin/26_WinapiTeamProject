@@ -9,6 +9,7 @@ public:
     void Render(HDC hdc) override;
 public:
     void TakeDamage(int damage);
+    void Heal(int amount);
     int  GetHp() const { return m_hp; }
     int  GetMaxHp() const { return m_maxHp; }
     void SetMaxHp(int maxHp) { m_maxHp = maxHp; m_hp = maxHp; }

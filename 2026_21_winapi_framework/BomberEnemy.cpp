@@ -6,7 +6,6 @@
 
 BomberEnemy::BomberEnemy()
 {
-	// damage = 폭발 데미지
 	SetStats(L"BomberEnemy", { 32, 32 }, 3, 70.f, 15);
 }
 
@@ -14,7 +13,7 @@ void BomberEnemy::Update()
 {
 	Enemy::Update();
 
-	if (!m_armed || IsDead())
+	if (!m_armed || IsDead() || IsFrozen())
 		return;
 	m_fuseTimer -= fDT;
 	if (m_fuseTimer <= 0.f)

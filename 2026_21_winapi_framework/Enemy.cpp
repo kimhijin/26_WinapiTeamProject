@@ -5,6 +5,8 @@
 #include "CircleCollider.h"
 #include "ResourceManager.h"
 #include "HealthModule.h"
+#include "SceneManager.h"
+#include "Item.h"
 
 Enemy::Enemy()
 {
@@ -12,14 +14,12 @@ Enemy::Enemy()
 	m_rb->SetUseGravity(false);
 	m_rb->SetAirDrag(0.f);
 
-	// 반지름을 안 주면(0) 오브젝트 크기의 절반을 쓴다 -> 종류마다 크기가 달라도 자동으로 맞춰짐
 	CircleCollider* collider = AddComponent<CircleCollider>();
 	collider->SetTrigger(true);
 
 	m_health = AddComponent<HealthModule>();
-	m_health->SetDeadEvent([this]() { Destroy(); });
+	m_health->SetDeadEvent([this]() { DropItem(); Destroy(); });
 
-	// 기본 적 능력치. 자식 클래스는 자기 생성자에서 SetStats 로 덮어쓴다
 	SetStats(L"Enemy", { 32, 32 }, 3, 60.f, 10);
 }
 
@@ -34,12 +34,18 @@ void Enemy::SetStats(const wstring& texKey, Vector2 size, int maxHp, float speed
 
 void Enemy::Update()
 {
-	// 밀려나는 중: 스스로 움직이지 않는다. 감속은 Rigidbody 의 공기저항이 해 준다
-	if (m_knockbackTimer > 0.f)
+	if (m_knockbackTimer > 0)
 	{
 		m_knockbackTimer -= fDT;
 		if (m_knockbackTimer <= 0.f)
-			m_rb->SetAirDrag(0.f);	// 끝나면 다시 끈다 (켜 두면 평소 이동 속도도 깎임)
+			m_rb->SetAirDrag(0.f);
+		return;
+	}
+
+	// 시간 정지 중에는 이동/공격만 멈춘다 (넉백은 위에서 처리)
+	if (IsFrozen())
+	{
+		m_rb->SetVelocity({});
 		return;
 	}
 
@@ -65,7 +71,7 @@ void Enemy::Act(Vector2 dirToTarget)
 
 void Enemy::Knockback(Vector2 impulse)
 {
-	m_rb->AddImpulse(impulse);			// 속도 += impulse / 질량
+	m_rb->AddImpulse(impulse);
 	m_rb->SetAirDrag(m_knockbackDrag);
 	m_knockbackTimer = m_knockbackTime;
 }
@@ -109,4 +115,17 @@ void Enemy::DrawHpBar(HDC hdc)
 	Vector2 fillPos = { barPos.x - (barSize.x - fillSize.x) / 2.f, barPos.y };
 	Utils::FillColorRect(hdc, barPos, barSize, RGB(60, 60, 60));
 	Utils::FillColorRect(hdc, fillPos, fillSize, RGB(220, 0, 0));
+}
+
+void Enemy::DropItem()
+{
+	if (rand() % 100 >= m_dropChance)
+		return;
+	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
+	if (scene == nullptr)
+		return;
+
+	Item* item = scene->AddObject<Item>(Layer::Effect);
+	item->SetPos(GetPos());
+	item->Init((ItemType)(rand() % (int)ItemType::END), m_target);
 }

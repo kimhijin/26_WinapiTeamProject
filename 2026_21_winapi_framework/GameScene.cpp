@@ -17,6 +17,7 @@ void GameScene::Init()
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::DamageBlock, Layer::Default, true);		// 폭발 - 적
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::DamageBlock, Layer::Enemy, true);		// 폭발 - 적
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::DamageBlock, Layer::Player, true);		// 폭발 - 적
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Effect, true);		// 플레이어 - 아이템
 
 	Tower* tower = AddObject<Tower>(Layer::Obstacle);
 	tower->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
