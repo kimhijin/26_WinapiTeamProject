@@ -5,6 +5,8 @@
 #include "CollisionManager.h"
 #include "Player.h"
 #include "Bounds.h"
+#include "CameraShake.h"
+#include "WindowBump.h"
 
 void GameScene::Init()
 {
@@ -32,4 +34,7 @@ void GameScene::Init()
 	player->SetPos({ 200, 200 });
 
 	Object* reverseBox = AddObject<Bounds>(Layer::DamageBlock);
+
+	AddObject<CameraShake>(Layer::BackGround);
+	AddObject<WindowBump>(Layer::Default);
 }

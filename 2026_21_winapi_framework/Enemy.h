@@ -31,6 +31,7 @@ protected:
     virtual void Act(Vector2 dirToTarget);
     // 타워에 닿았을 때 (기본: 데미지 주고 사라짐)
     virtual void OnReachTower(Tower* tower);
+    void DrawBody(HDC hdc);
     void DrawHpBar(HDC hdc);
     void DropItem();
 protected:
@@ -45,6 +46,12 @@ protected:
     float m_knockbackTime = 0.4f;   // 밀려나는 동안 스스로 못 움직이는 시간
     float m_knockbackDrag = 5.f;    // 밀려나는 동안 켜 둘 공기저항
     int m_dropChance = 30;          // 죽을 때 아이템을 떨어뜨릴 확률(%)
+    float m_wallBump = 20.f;        // 벽에 튕길 때 창이 늘어나는 양(화면 픽셀)
+    float m_wallShakePower = 5.f;   // 벽에 튕길 때 쉐이크
+    float m_wallShakeTime = 0.15f;
+    float m_hitFlashTimer = 0.f;
+    float m_hitFlashTime = 0.1f;    // 맞았을 때 빨갛게 보이는 시간
+    COLORREF m_hitFlashColor = RGB(255, 0, 0);
 private:
     static inline int s_freezeCount = 0;
 };

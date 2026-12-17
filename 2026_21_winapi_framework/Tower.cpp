@@ -2,6 +2,7 @@
 #include "Tower.h"
 #include "BoxCollider.h"
 #include "ResourceManager.h"
+#include "CameraShake.h"
 
 Tower::Tower()
 {
@@ -10,9 +11,16 @@ Tower::Tower()
 	AddComponent<BoxCollider>(Vector2{ 44, 60 });
 }
 
+void Tower::Update()
+{
+	float t = std::min(m_hpLerpSpeed * fDT, 1.f);
+	m_displayHp = std::lerp(m_displayHp, (float)m_hp, t);
+}
+
 void Tower::TakeDamage(int damage)
 {
 	m_hp = std::max(m_hp - damage, 0);
+	CameraShake::Shake(m_hitShakePower, m_hitShakeTime);
 }
 
 void Tower::Heal(int amount)
@@ -31,12 +39,12 @@ void Tower::Render(HDC hdc)
 	// Ã¼·Â¹Ù
 	Vector2 barSize = { size.x, 6.f };
 	Vector2 barPos = { pos.x, pos.y - size.y / 2.f - 8.f };
-	float ratio = (float)m_hp / (float)m_maxHp;
+	float ratio = m_displayHp / (float)m_maxHp;
 	Utils::FillColorRect(hdc, barPos, barSize, RGB(60, 60, 60));
 	Vector2 fillSize = { barSize.x * ratio, barSize.y };
 	Vector2 fillPos = { barPos.x - (barSize.x - fillSize.x) / 2.f, barPos.y };
 	Utils::FillColorRect(hdc, fillPos, fillSize, RGB(0, 200, 0));
 
 	Vector2 textPos = { pos.x, pos.y + size.y / 2.f + 8.f };
-	Utils::DrawTextColorBox(hdc, textPos, { size.x, 16.f }, std::format(L"{}", m_hp));
+	Utils::DrawTextColorBox(hdc, textPos, { size.x, 16.f }, std::format(L"{}", (int)std::round(m_displayHp)));
 }

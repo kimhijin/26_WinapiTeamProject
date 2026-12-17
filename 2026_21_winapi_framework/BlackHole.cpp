@@ -32,9 +32,9 @@ void BlackHole::OnCollisionStay(Collider* other)
 	if (IsDead() || enemy == nullptr || enemy->IsDead())
 		return;
 
-	// 매 틱 중심 쪽으로 조금씩 넉백 -> 끌려 들어간다
+	// 매 틱 중심 쪽으로 넉백 -> 끌려 들어간다
 	Vector2 dir = (GetPos() - enemy->GetPos()).Normalized();
-	enemy->Knockback(dir * m_pullPower * FIXED_DT);
+	enemy->Knockback(dir * m_pullSpeed);
 	if (m_tickNow)
 		enemy->ApplyDamage(m_damage);
 }

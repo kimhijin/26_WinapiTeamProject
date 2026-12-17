@@ -3,6 +3,7 @@
 #include "Explosion.h"
 #include "Rigidbody.h"
 #include "SceneManager.h"
+#include "CameraShake.h"
 
 BomberEnemy::BomberEnemy()
 {
@@ -58,6 +59,7 @@ void BomberEnemy::Explode()
 		explosion->SetPos(GetPos());
 		explosion->Init(m_explosionRadius, m_damage);
 	}
+	CameraShake::Shake(m_explodeShakePower, m_explodeShakeTime);
 	Destroy();
 }
 
@@ -77,6 +79,6 @@ void BomberEnemy::Render(HDC hdc)
 	}
 	bool visible = (int)(m_fuseTimer * 10.f) % 2 == 0;
 	if (visible)
-		Utils::DrawTexture(hdc, m_tex, GetPos(), GetSize(), m_flipX);
+		DrawBody(hdc);
 	DrawHpBar(hdc);
 }

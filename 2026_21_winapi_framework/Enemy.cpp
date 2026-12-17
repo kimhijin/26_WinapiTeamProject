@@ -7,6 +7,10 @@
 #include "HealthModule.h"
 #include "SceneManager.h"
 #include "Item.h"
+#include "DamageBlock.h"
+#include "WindowBump.h"
+#include "CameraShake.h"
+#include "HitSpark.h"
 
 Enemy::Enemy()
 {
@@ -20,7 +24,7 @@ Enemy::Enemy()
 	m_health = AddComponent<HealthModule>();
 	m_health->SetDeadEvent([this]() { DropItem(); Destroy(); });
 
-	SetStats(L"Enemy", { 32, 32 }, 3, 60.f, 10);
+	SetStats(L"Enemy", { 32, 32 }, 3, 60.f, 20);
 }
 
 void Enemy::SetStats(const wstring& texKey, Vector2 size, int maxHp, float speed, int damage)
@@ -34,6 +38,9 @@ void Enemy::SetStats(const wstring& texKey, Vector2 size, int maxHp, float speed
 
 void Enemy::Update()
 {
+	if (m_hitFlashTimer > 0.f)
+		m_hitFlashTimer -= fDT;
+
 	if (m_knockbackTimer > 0)
 	{
 		m_knockbackTimer -= fDT;
@@ -71,6 +78,8 @@ void Enemy::Act(Vector2 dirToTarget)
 
 void Enemy::Knockback(Vector2 impulse)
 {
+	// 원래 속도는 지우고 새로 튕긴다 (안 지우면 벽에 반사돼도 밖으로 날아가던 속도가 남음)
+	m_rb->SetVelocity({});
 	m_rb->AddImpulse(impulse);
 	m_rb->SetAirDrag(m_knockbackDrag);
 	m_knockbackTimer = m_knockbackTime;
@@ -80,6 +89,20 @@ void Enemy::OnCollisionEnter(Collider* other)
 {
 	if (IsDead())
 		return;
+
+	// 적 레이어가 앞이라 DamageBlock 이 튕겨내기 전 속도를 읽는다. 튕기는 조건은 DamageBlock 과 같음
+	if (dynamic_cast<DamageBlock*>(other->GetOwner()) != nullptr)
+	{
+		Vector2 normal = other->GetNormal(GetPos());	// 벽 -> 적 방향
+		float impact = -m_rb->GetVelocity().Dot(normal);
+		if (IsKnockback() && impact > 0.f)
+		{
+			WindowBump::Bump(-normal, m_wallBump);
+			CameraShake::Shake(m_wallShakePower, m_wallShakeTime);
+		}
+		return;
+	}
+
 	Tower* tower = dynamic_cast<Tower*>(other->GetOwner());
 	if (tower == nullptr)
 		return;
@@ -97,12 +120,52 @@ void Enemy::ApplyDamage(int damage)
 	if (IsDead())
 		return;
 	m_health->ApplyDamage(damage);
+	m_hitFlashTimer = m_hitFlashTime;
+
+	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
+	if (scene != nullptr)
+		scene->AddObject<HitSpark>(Layer::Effect)->SetPos(GetPos());
 }
 
 void Enemy::Render(HDC hdc)
 {
-	Utils::DrawTexture(hdc, m_tex, GetPos(), GetSize(), m_flipX);
+	DrawBody(hdc);
 	DrawHpBar(hdc);
+}
+
+void Enemy::DrawBody(HDC hdc)
+{
+	if (m_hitFlashTimer <= 0.f)
+	{
+		Utils::DrawTexture(hdc, m_tex, GetPos(), GetSize(), m_flipX);
+		return;
+	}
+
+	// 텍스처 마스크(그림 있는 곳 = 1)를 써서 그림 모양만 m_hitFlashColor 로 칠한다
+	RECT rt = Utils::MakeRect(GetPos(), GetSize());
+	int w = rt.right - rt.left;
+	int h = rt.bottom - rt.top;
+	HDC maskDC = ::CreateCompatibleDC(hdc);
+	HBITMAP oldMask = (HBITMAP)::SelectObject(maskDC, m_tex->GetMask());
+	HBRUSH brush = ::CreateSolidBrush(m_hitFlashColor);
+	HBRUSH oldBrush = (HBRUSH)::SelectObject(hdc, brush);
+	COLORREF oldBk = ::SetBkColor(hdc, RGB(255, 255, 255));
+	COLORREF oldText = ::SetTextColor(hdc, RGB(0, 0, 0));
+	int oldMode = ::SetStretchBltMode(hdc, COLORONCOLOR);
+
+	// 0x00E20746: 마스크가 1인 곳은 브러시 색, 0인 곳은 원래 화면 그대로
+	// 마스크는 안 뒤집힌 원본이라 flipX 면 너비를 음수로 줘서 거울로 그린다
+	int x = m_flipX ? rt.right - 1 : rt.left;
+	int drawW = m_flipX ? -w : w;
+	::StretchBlt(hdc, x, rt.top, drawW, h, maskDC, 0, 0, m_tex->GetWidth(), m_tex->GetHeight(), 0x00E20746);
+
+	::SetStretchBltMode(hdc, oldMode);
+	::SetTextColor(hdc, oldText);
+	::SetBkColor(hdc, oldBk);
+	::SelectObject(hdc, oldBrush);
+	::DeleteObject(brush);
+	::SelectObject(maskDC, oldMask);
+	::DeleteDC(maskDC);
 }
 
 void Enemy::DrawHpBar(HDC hdc)

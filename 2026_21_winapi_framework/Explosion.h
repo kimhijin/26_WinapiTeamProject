@@ -1,17 +1,16 @@
 #pragma once
 #include "Object.h"
+class Animator;
 class Explosion :
     public Object
 {
 public:
     Explosion();
-    void Update() override;
-    void Render(HDC hdc) override;
     void OnCollisionEnter(Collider* other) override;
 public:
     void Init(float radius, int damage);
 private:
     int m_damage = 10;
-    float m_duration = 0.3f;   // 화면에 남아 있는 시간
-    float m_timer = 0.f;
+    Animator* m_anim = nullptr;
+    float m_frameTime = 0.08f;   // 한 칸 보여주는 시간 (4칸이라 0.32초 동안 보임)
 };

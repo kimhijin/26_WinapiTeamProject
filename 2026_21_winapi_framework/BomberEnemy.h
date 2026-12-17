@@ -21,4 +21,6 @@ private:
     float m_fuseTime = 1.5f;       // 점화 후 폭발까지 시간
     float m_fuseTimer = 0.f;
     float m_explosionRadius = 60.f;
+    float m_explodeShakePower = 12.f;  // 터질 때 쉐이크
+    float m_explodeShakeTime = 0.35f;
 };

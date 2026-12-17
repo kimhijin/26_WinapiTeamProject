@@ -12,7 +12,7 @@ public:
     void OnCollisionStay(Collider* other) override;
 private:
     float m_radius = 80.f;
-    float m_pullPower = 900.f;  // 1초에 더해지는 끌어당기는 힘
+    float m_pullSpeed = 150.f;  // 중심으로 끌려가는 속도
     int m_damage = 1;
     float m_tickInterval = 0.5f;
     float m_tickTimer = 0.f;

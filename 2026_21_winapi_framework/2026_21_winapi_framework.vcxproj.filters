@@ -223,6 +223,15 @@
     <ClInclude Include="Explosion.h">
       <Filter>Game\Objects\Enemies</Filter>
     </ClInclude>
+    <ClInclude Include="HitSpark.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraShake.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowBump.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
     <ClInclude Include="Shockwave.h">
       <Filter>Game\Objects\Enemies</Filter>
     </ClInclude>
@@ -390,6 +399,15 @@
     </ClCompile>
     <ClCompile Include="Explosion.cpp">
       <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="HitSpark.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraShake.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="WindowBump.cpp">
+      <Filter>Game\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Shockwave.cpp">
       <Filter>Game\Objects\Enemies</Filter>

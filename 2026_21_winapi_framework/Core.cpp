@@ -5,6 +5,13 @@
 #include "CollisionManager.h"
 #include "SoundManager.h"
 #include "SaveManager.h"
+#include "WindowBump.h"
+
+// 창이 늘어났을 때 바깥도 그릴 수 있게 백버퍼 사방에 두는 여유분 (게임 좌표)
+static int GetBackMargin()
+{
+	return (int)std::ceil(WindowBump::MAX_BUMP / SCALE);
+}
 
 void Core::MainUpdate()
 {
@@ -82,9 +89,12 @@ const Vector2 Core::GetCenterPoint() const
 }
 void Core::CreateBackBuffer()
 {
-	m_hBackBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);
+	int margin = GetBackMargin();
+	m_hBackBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH + margin * 2, WINDOW_HEIGHT + margin * 2);
 	m_hBackDC = ::CreateCompatibleDC(m_hDC);
 	::SelectObject(m_hBackDC, m_hBackBit);
+	// 게임 좌표 (0,0) 이 백버퍼의 (margin, margin) 에 오게
+	::SetViewportOrgEx(m_hBackDC, margin, margin, nullptr);
 
 	m_hTempBit = ::CreateCompatibleBitmap(m_hDC, WINDOW_WIDTH, WINDOW_HEIGHT);
 	m_hTempDC = ::CreateCompatibleDC(m_hDC);
@@ -106,11 +116,21 @@ void Core::MainRender()
 {
 	//::SetWindowPos();
 	//::MoveWindow();
-	::PatBlt(m_hBackDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITENESS); // 값 채울때
+	int margin = GetBackMargin();
+	::PatBlt(m_hBackDC, -margin, -margin, WINDOW_WIDTH + margin * 2, WINDOW_HEIGHT + margin * 2, WHITENESS); // 값 채울때
 	GET_SINGLE(SceneManager)->Render(m_hBackDC);
+	// 카메라 쉐이크가 옮긴 기준점을 원래대로
+	::SetViewportOrgEx(m_hBackDC, margin, margin, nullptr);
 	//::BitBlt(m_hDC, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, m_hBackDC, 0, 0, SRCCOPY);
-	::StretchBlt(m_hDC, 0, 0, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE,
-				m_hBackDC, 0, 0, WINDOW_WIDTH,WINDOW_HEIGHT, SRCCOPY);
+
+	// 창이 늘어난 만큼 백버퍼에서 더 넓게 잘라서 창 전체에 그린다
+	const RECT& bump = WindowBump::GetBump();
+	int srcX = -bump.left / SCALE;
+	int srcY = -bump.top / SCALE;
+	int srcW = WINDOW_WIDTH + (bump.left + bump.right) / SCALE;
+	int srcH = WINDOW_HEIGHT + (bump.top + bump.bottom) / SCALE;
+	::StretchBlt(m_hDC, 0, 0, srcW * SCALE, srcH * SCALE,
+				m_hBackDC, srcX, srcY, srcW, srcH, SRCCOPY);
 	
 	//::PatBlt(m_hBackDC, -MAIN_OFFSET, 0, WINDOW_WIDTH + MAIN_OFFSET, WINDOW_HEIGHT, WHITENESS); // 값 채울때
 	//GET_SINGLE(SceneManager)->Render(m_hBackDC);

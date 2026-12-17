@@ -9,7 +9,8 @@ void SceneManager::Init()
 	RegisterScene<GameScene>(L"GameScene");
 	RegisterScene<HjScene>(L"HjScene");
 	RegisterScene<TitleScene>(L"TitleScene");
-	LoadScene(L"TitleScene");
+	//LoadScene(L"TitleScene");
+	LoadScene(L"GameScene");
 }
 
 void SceneManager::LoadScene(const wstring& sceneName)

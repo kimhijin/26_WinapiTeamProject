@@ -2,6 +2,7 @@
 #include "Input.h"
 #include "Core.h"
 #include "Window.h"
+#include "WindowBump.h"
 void Input::Update()
 {
 	HWND hWnd = GET_SINGLE(Core)->GetHwnd();
@@ -22,7 +23,9 @@ void Input::Update()
 	POINT pt = {};
 	::GetCursorPos(&pt);
 	::ScreenToClient(hWnd, &pt);
-	m_mousePos = Vector2(pt.x, pt.y) / SCALE;
+	// 창 왼쪽/위가 늘어나면 창 안의 (0,0) 도 같이 밀리니까 그만큼 빼서 게임 좌표로
+	const RECT& bump = WindowBump::GetBump();
+	m_mousePos = Vector2(pt.x - bump.left, pt.y - bump.top) / SCALE;
 
 	// 휠
 	m_wheel = Window::ConsumeWheel() / WHEEL_DELTA;
