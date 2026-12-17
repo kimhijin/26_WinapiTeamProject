@@ -4,6 +4,8 @@
 #include "ResourceManager.h"
 #include "CollisionManager.h"
 #include "SoundManager.h"
+#include "SaveManager.h"
+
 void Core::MainUpdate()
 {
 	Time::Update();
@@ -41,6 +43,7 @@ bool Core::Init(HWND hWnd)
 	Time::Init();
 	GET_SINGLE(ResourceManager)->Init();
 	GET_SINGLE(SceneManager)->Init();
+	GET_SINGLE(SaveManager)->Init();
 	CreateBackBuffer();
 	return true;
 }
@@ -49,6 +52,7 @@ void Core::CleanUp()
 	//m_gameScene.Release();
 	GET_SINGLE(SceneManager)->Release();
 	GET_SINGLE(ResourceManager)->Release();
+	GET_SINGLE(SaveManager)->OnSaveDatas();
 	ReleaseBackBuffer();
 	::ReleaseDC(m_hSubWnd, m_hSubDC);
 	::ReleaseDC(m_hWnd, m_hDC);

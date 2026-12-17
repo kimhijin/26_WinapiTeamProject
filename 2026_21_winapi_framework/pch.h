@@ -18,6 +18,8 @@
 #include<crtdbg.h>
 #include<filesystem>
 #include<functional>
+#include<fstream>
+#include <sstream>
 namespace fs = std::filesystem;
 
 #ifdef _DEBUG

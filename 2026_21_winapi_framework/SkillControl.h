@@ -21,6 +21,7 @@ public:
 	void Render(HDC hdc) override;
 public:
 	void SetSkill(SkillType s, float cooldown,float usingCooldown, COLORREF color, COLORREF useColor);
+	void ResetSkill(SkillType s);
 	bool TryUse(SkillType s);
 	bool IsEndSkill(SkillType s);
 private:

@@ -53,6 +53,14 @@ void SkillControl::SetSkill(SkillType s, float cooldown, float usingCooldown, CO
     m_skillMap[s] = info;
 }
 
+void SkillControl::ResetSkill(SkillType s)
+{
+    auto iter = m_skillMap.find(s);
+    SkillInfo& info = iter->second;
+    info.timer = info.cooldown;
+    info.isUsing = false;
+}
+
 bool SkillControl::TryUse(SkillType s)
 {
     auto iter = m_skillMap.find(s);
@@ -81,8 +89,6 @@ void SkillControl::DrawRing(HDC hdc, Vector2 center, float radius, float ratio, 
 {
     ratio = std::clamp(ratio, 0.f, 1.f);
     float start = -PI / 2.f;              
-    float sweep = 2.f * PI * ratio;
-/*    if (reverse)
-        start += 2.f * PI - sweep;  */      
+    float sweep = 2.f * PI * ratio;    
     Utils::DrawArc(hdc, center, radius, start, sweep, color, width);
 }

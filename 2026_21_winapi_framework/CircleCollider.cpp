@@ -23,5 +23,5 @@ bool CircleCollider::IsPointInside(Vector2 point)
 Vector2 CircleCollider::GetNormal(Vector2 point) const
 {
     Vector2 n = (point - GetOwner()->GetPos()).Normalized();
-    return n.LengthSquared() > 0.f ? n : Vector2{ 0.f, -1.f };   // 정중앙이면 위로
+    return n;   // 정중앙이면 위로
 }

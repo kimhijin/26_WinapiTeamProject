@@ -80,6 +80,18 @@
     <Filter Include="Game\Objects\Enemies">
       <UniqueIdentifier>{3564902c-eaef-41a1-8cdc-aa461548595f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Manager">
+      <UniqueIdentifier>{da544dc9-17b8-4fa6-9f95-695f29bc184a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Datas">
+      <UniqueIdentifier>{3bbbdcb9-d03c-4ce9-9f2a-a6eba2dc75c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Manager\SaveSystem">
+      <UniqueIdentifier>{d6396425-afa6-4abf-8e67-a0958aa1b9d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Manager\SaveSystem\Datas">
+      <UniqueIdentifier>{89dd712a-564a-4fd9-a99f-8d41fae6dcaa}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_21_winapi_framework.h">
@@ -235,6 +247,27 @@
     <ClInclude Include="GameSettings.h">
       <Filter>Game\99.Headers</Filter>
     </ClInclude>
+    <ClInclude Include="ISaveable.h">
+      <Filter>Game\Manager\SaveSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="SaveManager.h">
+      <Filter>Game\Manager\SaveSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="ISaveData.h">
+      <Filter>Game\Manager\SaveSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="KeyBindData.h">
+      <Filter>Game\Manager\SaveSystem\Datas</Filter>
+    </ClInclude>
+    <ClInclude Include="KeyBind.h">
+      <Filter>Game\99.Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="TitleScene.h">
+      <Filter>Game\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="UIElement.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_21_winapi_framework.rc">
@@ -378,6 +411,21 @@
     </ClCompile>
     <ClCompile Include="SkillControl.cpp">
       <Filter>Game\Component</Filter>
+    </ClCompile>
+    <ClCompile Include="SaveManager.cpp">
+      <Filter>Game\Manager\SaveSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="TitleScene.cpp">
+      <Filter>Game\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="KeyBind.cpp">
+      <Filter>Game\99.Headers</Filter>
+    </ClCompile>
+    <ClCompile Include="KeyBindData.cpp">
+      <Filter>Game\Manager\SaveSystem\Datas</Filter>
+    </ClCompile>
+    <ClCompile Include="UIElement.cpp">
+      <Filter>Game\Objects</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
