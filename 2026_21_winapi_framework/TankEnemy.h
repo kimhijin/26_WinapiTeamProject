@@ -6,5 +6,4 @@ class TankEnemy :
 {
 public:
     TankEnemy();
-    void Knockback(Vector2 velocity) override;
 };

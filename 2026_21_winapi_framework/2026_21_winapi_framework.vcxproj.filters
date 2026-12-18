@@ -92,9 +92,6 @@
     <Filter Include="Game\Manager\SaveSystem\Datas">
       <UniqueIdentifier>{89dd712a-564a-4fd9-a99f-8d41fae6dcaa}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Game\Objects\UI">
-      <UniqueIdentifier>{0b3fa952-7d52-497d-b0ae-38d986a5107c}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_21_winapi_framework.h">
@@ -226,6 +223,24 @@
     <ClInclude Include="Explosion.h">
       <Filter>Game\Objects\Enemies</Filter>
     </ClInclude>
+    <ClInclude Include="HitSpark.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraShake.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowBump.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Shockwave.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="BlackHole.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
+    <ClInclude Include="Item.h">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClInclude>
     <ClInclude Include="EnemySpawner.h">
       <Filter>Game\Objects\Enemies</Filter>
     </ClInclude>
@@ -262,18 +277,11 @@
     <ClInclude Include="UIElement.h">
       <Filter>Game\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Text.h">
-      <Filter>Game\Objects\UI</Filter>
-    </ClInclude>
     <ClInclude Include="Button.h">
-      <Filter>Game\Objects\UI</Filter>
+      <Filter>Game\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Slider.h">
-      <Filter>Game\Objects\UI</Filter>
-    </ClInclude>
-    <ClInclude Include="Panel.h" />
-    <ClInclude Include="SettingScene.h">
-      <Filter>Game\Scenes</Filter>
+    <ClInclude Include="GameOver.h">
+      <Filter>Game\Objects</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -395,7 +403,31 @@
     <ClCompile Include="TankEnemy.cpp">
       <Filter>Game\Objects\Enemies</Filter>
     </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="GameOver.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
     <ClCompile Include="Explosion.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="HitSpark.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraShake.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="WindowBump.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Shockwave.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="BlackHole.cpp">
+      <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="Item.cpp">
       <Filter>Game\Objects\Enemies</Filter>
     </ClCompile>
     <ClCompile Include="EnemySpawner.cpp">
@@ -424,19 +456,6 @@
     </ClCompile>
     <ClCompile Include="UIElement.cpp">
       <Filter>Game\Objects</Filter>
-    </ClCompile>
-    <ClCompile Include="Text.cpp">
-      <Filter>Game\Objects\UI</Filter>
-    </ClCompile>
-    <ClCompile Include="Button.cpp">
-      <Filter>Game\Objects\UI</Filter>
-    </ClCompile>
-    <ClCompile Include="Slider.cpp">
-      <Filter>Game\Objects\UI</Filter>
-    </ClCompile>
-    <ClCompile Include="Panel.cpp" />
-    <ClCompile Include="SettingScene.cpp">
-      <Filter>Game\Scenes</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

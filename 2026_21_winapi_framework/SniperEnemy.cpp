@@ -7,12 +7,11 @@
 
 SniperEnemy::SniperEnemy()
 {
-	SetStats(L"SniperEnemy", { 32, 32 }, 2, 45.f, 5);
+	SetStats(L"SniperEnemy", { 32, 32 }, 2, 45.f, 10);
 }
 
 void SniperEnemy::Act(Vector2 dirToTarget)
 {
-	// 사거리 밖이면 부모처럼 타워로 다가가고, 조준은 처음부터 다시
 	float dist = (m_target->GetPos() - GetPos()).Length();
 	if (dist > m_range)
 	{
@@ -21,7 +20,6 @@ void SniperEnemy::Act(Vector2 dirToTarget)
 		return;
 	}
 
-	// 사거리 안: 멈춰서 조준
 	m_rb->SetVelocity({});
 
 	m_aimTimer += fDT;

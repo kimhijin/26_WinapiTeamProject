@@ -5,18 +5,22 @@
 #include "CollisionManager.h"
 #include "Player.h"
 #include "Bounds.h"
+#include "CameraShake.h"
+#include "WindowBump.h"
+#include "GameOver.h"
 
 void GameScene::Init()
 {
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Obstacle, Layer::Enemy, true);		// 鸥况 - 利
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Obstacle, Layer::EnemyBullet, true);	// 鸥况 - 历拜 藕券
-	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Effect, Layer::Default, true);		// 气惯 - 鸥况
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Effect, Layer::Obstacle, true);		// 气惯 - 鸥况
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Effect, Layer::Enemy, true);		// 气惯 - 利
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Enemy, true);		// 气惯 - 利
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Default, true);		// 气惯 - 利
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::DamageBlock, Layer::Default, true);		// 气惯 - 利
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::DamageBlock, Layer::Enemy, true);		// 气惯 - 利
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::DamageBlock, Layer::Player, true);		// 气惯 - 利
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Effect, true);		// 敲饭捞绢 - 酒捞袍
 
 	Tower* tower = AddObject<Tower>(Layer::Obstacle);
 	tower->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
@@ -31,4 +35,10 @@ void GameScene::Init()
 	player->SetPos({ 200, 200 });
 
 	Object* reverseBox = AddObject<Bounds>(Layer::DamageBlock);
+
+	AddObject<CameraShake>(Layer::BackGround);
+	AddObject<WindowBump>(Layer::Default);
+
+	GameOver* gameOver = AddObject<GameOver>(Layer::UI);
+	gameOver->SetTower(tower);
 }
