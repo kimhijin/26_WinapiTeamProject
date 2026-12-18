@@ -13,6 +13,7 @@ public:
     void Update() override;
     void Render(HDC hdc) override;
     void OnCollisionEnter(Collider* other) override;
+    void OnCollisionStay(Collider* other) override;
 public:
     void SetTarget(Tower* target) { m_target = target; }
     void SetSpeed(float speed) { m_speed = speed; }
@@ -32,6 +33,7 @@ protected:
     // 타워에 닿았을 때 (기본: 데미지 주고 사라짐)
     virtual void OnReachTower(Tower* tower);
     void DrawBody(HDC hdc);
+    void KeepInside();
     void DrawHpBar(HDC hdc);
     void DropItem();
 protected:
