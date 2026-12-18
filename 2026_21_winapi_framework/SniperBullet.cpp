@@ -41,7 +41,7 @@ void SniperBullet::OnCollisionEnter(Collider* other)
 	Tower* tower = dynamic_cast<Tower*>(other->GetOwner());
 	if (tower == nullptr)
 		return;
-	tower->TakeDamage(m_damage);
+	tower->ApplyDamage(m_damage);
 	Destroy();
 }
 

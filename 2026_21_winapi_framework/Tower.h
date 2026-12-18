@@ -1,15 +1,16 @@
 #pragma once
 #include "Object.h"
+#include "IDamageable.h"
 class Texture;
 class Tower :
-    public Object
+    public Object, public IDamageable
 {
 public:
     Tower();
     void Update() override;
     void Render(HDC hdc) override;
 public:
-    void TakeDamage(int damage);
+    void ApplyDamage(int damage) override;
     void Heal(int amount);
     int  GetHp() const { return m_hp; }
     int  GetMaxHp() const { return m_maxHp; }

@@ -2,7 +2,6 @@
 #include "Explosion.h"
 #include "CircleCollider.h"
 #include "IDamageable.h"
-#include "Tower.h"
 #include "Animator.h"
 
 Explosion::Explosion()
@@ -30,10 +29,5 @@ void Explosion::OnCollisionEnter(Collider* other)
 		return;
 
 	if (IDamageable* damageable = dynamic_cast<IDamageable*>(target))
-	{
 		damageable->ApplyDamage(m_damage);
-		return;
-	}
-	if (Tower* tower = dynamic_cast<Tower*>(target))
-		tower->TakeDamage(m_damage);
 }

@@ -111,7 +111,7 @@ void Enemy::OnCollisionEnter(Collider* other)
 
 void Enemy::OnReachTower(Tower* tower)
 {
-	tower->TakeDamage(m_damage);
+	tower->ApplyDamage(m_damage);
 	Destroy();
 }
 

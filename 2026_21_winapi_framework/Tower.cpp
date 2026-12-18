@@ -13,11 +13,12 @@ Tower::Tower()
 
 void Tower::Update()
 {
-	float t = std::min(m_hpLerpSpeed * fDT, 1.f);
+	// 게임 오버로 시간이 멈춰도 체력바는 0 까지 내려가게 unscaled
+	float t = std::min(m_hpLerpSpeed * Time::GetUnscaledDT(), 1.f);
 	m_displayHp = std::lerp(m_displayHp, (float)m_hp, t);
 }
 
-void Tower::TakeDamage(int damage)
+void Tower::ApplyDamage(int damage)
 {
 	m_hp = std::max(m_hp - damage, 0);
 	CameraShake::Shake(m_hitShakePower, m_hitShakeTime);

@@ -7,12 +7,13 @@
 #include "Bounds.h"
 #include "CameraShake.h"
 #include "WindowBump.h"
+#include "GameOver.h"
 
 void GameScene::Init()
 {
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Obstacle, Layer::Enemy, true);		// 鸥况 - 利
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Obstacle, Layer::EnemyBullet, true);	// 鸥况 - 历拜 藕券
-	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Effect, Layer::Default, true);		// 气惯 - 鸥况
+	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Effect, Layer::Obstacle, true);		// 气惯 - 鸥况
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Effect, Layer::Enemy, true);		// 气惯 - 利
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Enemy, true);		// 气惯 - 利
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Default, true);		// 气惯 - 利
@@ -37,4 +38,7 @@ void GameScene::Init()
 
 	AddObject<CameraShake>(Layer::BackGround);
 	AddObject<WindowBump>(Layer::Default);
+
+	GameOver* gameOver = AddObject<GameOver>(Layer::UI);
+	gameOver->SetTower(tower);
 }

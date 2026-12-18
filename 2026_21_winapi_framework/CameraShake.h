@@ -7,6 +7,7 @@ class CameraShake :
 {
 public:
     static void Shake(float power, float time);
+    static void Stop() { s_timer = 0.f; }
     void Update() override;
     void Render(HDC hdc) override;
 private:

@@ -277,6 +277,12 @@
     <ClInclude Include="UIElement.h">
       <Filter>Game\Objects</Filter>
     </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="GameOver.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_21_winapi_framework.rc">
@@ -396,6 +402,12 @@
     </ClCompile>
     <ClCompile Include="TankEnemy.cpp">
       <Filter>Game\Objects\Enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="GameOver.cpp">
+      <Filter>Game\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Explosion.cpp">
       <Filter>Game\Objects\Enemies</Filter>
