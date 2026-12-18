@@ -98,7 +98,7 @@ void Player::RopeControl()
 		m_ropeRb->SetIsRoping(false);
 
 
-	if (GET_KEY(KeyBind::GetBindKey(Action::RopePull)) && !m_ropeRb->IsGrounded() && m_ropeRb->GetIsRoping())
+	if (GET_KEY(KeyBind::GetBindKey(Action::Jump)) && !m_ropeRb->IsGrounded() && m_ropeRb->GetIsRoping())
 		m_ropeRb->DecreaseRopeLength();
 }
 
@@ -128,5 +128,5 @@ void Player::OnCollisionEnter(Collider* other)
 	m_ropeRb->SetVelocity(vel - dir * playerSpeed);
 
 	if (approach >= PLAYER_HITSTOP_SPEED)
-		Time::HitStop(0.05f);
+		Time::HitStop(0.1f);
 }

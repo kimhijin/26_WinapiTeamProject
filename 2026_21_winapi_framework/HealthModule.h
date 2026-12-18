@@ -4,8 +4,8 @@ class HealthModule : public Component
 {
 public:
 	void SetMaxHp(int max) { m_maxHp = max; m_curHp = max; }
-	void SetHpChangedEvent(std::function<void(int, int)> e) { m_cgHpEvent = e; }
-	void SetDeadEvent(std::function<void()> e) { m_deadEvent = e; }
+	void SetHpChangedEvent(std::function<void(int, int)> e) { m_cgHpEvent = std::move(e); }
+	void SetDeadEvent(std::function<void()> e) { m_deadEvent = std::move(e); }
 	const int GetMaxHp() const { return m_maxHp; }
 	const int GetCurHp() const { return m_curHp; }
 	const bool IsDead() const { return m_isDead; }

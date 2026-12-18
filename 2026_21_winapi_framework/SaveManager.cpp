@@ -3,15 +3,14 @@
 #include "KeyBind.h"
 void SaveManager::Init()
 {
-	static KeyBind keyBind;
-	RegisterSaveable(SaveType::KeyBind, &keyBind);
+	RegisterSaveable(SaveType::KeyBind, std::make_unique<KeyBind>());
 
 	OnLoadDatas();
 }
 
-void SaveManager::RegisterSaveable(SaveType type, ISaveable* saveable)
+void SaveManager::RegisterSaveable(SaveType type, std::unique_ptr<ISaveable> saveable)
 {
-	m_saveMap[type] = saveable;
+	m_saveMap[type] = move(saveable);
 }
 
 void SaveManager::OnLoadDatas()

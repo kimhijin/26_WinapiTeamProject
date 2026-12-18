@@ -5,5 +5,8 @@ class TitleScene :
 {
 public:
     void Init() override;
+private:
+    void LoadGameScene();
+    void LoadSettingScene();
 };
 

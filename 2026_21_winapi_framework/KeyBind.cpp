@@ -31,5 +31,4 @@ void KeyBind::DefaultSetting()
 	m_bindKeyMap[Action::Heavy] = Key::LSHIFT;
 	m_bindKeyMap[Action::Jump] = Key::SPACE;
 	m_bindKeyMap[Action::Rope] = Key::LBUTTON;
-	m_bindKeyMap[Action::RopePull] = Key::SPACE;
 }

@@ -92,6 +92,9 @@
     <Filter Include="Game\Manager\SaveSystem\Datas">
       <UniqueIdentifier>{89dd712a-564a-4fd9-a99f-8d41fae6dcaa}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Objects\UI">
+      <UniqueIdentifier>{0b3fa952-7d52-497d-b0ae-38d986a5107c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_21_winapi_framework.h">
@@ -259,6 +262,19 @@
     <ClInclude Include="UIElement.h">
       <Filter>Game\Objects</Filter>
     </ClInclude>
+    <ClInclude Include="Text.h">
+      <Filter>Game\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Game\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Slider.h">
+      <Filter>Game\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Panel.h" />
+    <ClInclude Include="SettingScene.h">
+      <Filter>Game\Scenes</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="2026_21_winapi_framework.rc">
@@ -408,6 +424,19 @@
     </ClCompile>
     <ClCompile Include="UIElement.cpp">
       <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Text.cpp">
+      <Filter>Game\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Game\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Slider.cpp">
+      <Filter>Game\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Panel.cpp" />
+    <ClCompile Include="SettingScene.cpp">
+      <Filter>Game\Scenes</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -5,7 +5,6 @@ enum class Action : BYTE
 	Heavy,
 	Dash,
 	Rope,
-	RopePull,
 	Left,
 	Up,
 	Down,
@@ -29,7 +28,9 @@ enum class Layer
 	Effect,
 	Caster,
 	Obstacle,
+	BackUI,
 	UI,
+	Text,
 	END
 };
 
