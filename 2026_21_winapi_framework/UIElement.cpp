@@ -10,7 +10,7 @@ UIElement::UIElement()
 int UIElement::GetHorPos()
 {
 	// 0, 800
-	int wWidth = GetWindowScale().x;
+	int wWidth = GetParentScale().x;
 	int sizeX;
 	int offsetX;
 
@@ -43,7 +43,7 @@ int UIElement::GetHorPos()
 
 int UIElement::GetVerPos()
 {
-	int wHeight = GetWindowScale().y;
+	int wHeight = GetParentScale().y;
 	int sizeY;
 	int offsetY;
 
@@ -68,7 +68,7 @@ int UIElement::GetVerPos()
 
 int UIElement::GetWidth()
 {
-	int wWidth = GetWindowScale().x;
+	int wWidth = GetParentScale().x;
 
 	switch (m_anchorPresets.first)
 	{
@@ -87,7 +87,7 @@ int UIElement::GetWidth()
 
 int UIElement::GetHeight()
 {
-	int wHeight = GetWindowScale().y;
+	int wHeight = GetParentScale().y;
 
 	switch (m_anchorPresets.first)
 	{

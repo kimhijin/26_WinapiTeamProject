@@ -16,13 +16,13 @@ void TitleScene::Init()
 	startBtn->SetAnchor({ Anchor::Center, Anchor::Center });
 	startBtn->SetRect({ 0, 0, 200, 50 });
 	startBtn->SetText(L"시작");
-	startBtn->RegisterClick([this]() {LoadGameScene(); });
+	startBtn->RegisterClickDown([this]() {LoadGameScene(); });
 
 	Button* settingBtn = AddObject<Button>(Layer::UI);
 	settingBtn->SetAnchor({ Anchor::Center, Anchor::Center });
 	settingBtn->SetRect({ 0, -100, 200, 50 });
 	settingBtn->SetText(L"설정");
-	settingBtn->RegisterClick([this]() {LoadSettingScene(); });
+	settingBtn->RegisterClickDown([this]() {LoadSettingScene(); });
 }
 
 void TitleScene::LoadGameScene()

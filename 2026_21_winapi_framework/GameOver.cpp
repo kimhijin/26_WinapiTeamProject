@@ -35,13 +35,13 @@ void GameOver::Show()
 	title->SetAnchor({ Anchor::Center, Anchor::Center });
 	title->SetRect({ 70, -70, 120, 30 });
 	title->SetText(L"타이틀로");
-	title->SetOnClick([]() { GET_SINGLE(SceneManager)->LoadScene(L"TitleScene"); });
+	title->RegisterClickDown([]() { GET_SINGLE(SceneManager)->LoadScene(L"TitleScene"); });
 
 	Button* retry = scene->AddObject<Button>(Layer::UI);
 	retry->SetAnchor({ Anchor::Center, Anchor::Center });
 	retry->SetRect({ -70, -70, 120, 30 });
 	retry->SetText(L"다시하기");
-	retry->SetOnClick([]() { GET_SINGLE(SceneManager)->LoadScene(L"GameScene"); });
+	retry->RegisterClickDown([]() { GET_SINGLE(SceneManager)->LoadScene(L"GameScene"); });
 }
 
 void GameOver::Render(HDC hdc)

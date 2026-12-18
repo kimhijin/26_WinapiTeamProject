@@ -13,7 +13,6 @@ Button::Button()
 
 	m_col = AddComponent<BoxCollider>();
 	m_col->SetTrigger(true);
-	SetScaleFactor(1.f);
 
 }
 
@@ -22,20 +21,14 @@ void Button::Update()
 	if (m_col->IsPointInside(Input::GetMousePos()))
 	{
 		if (!m_enter)
-		{
 			OnEnter();
-			m_enter = true;
-		}
 
-		if (GET_KEYDOWN(Key::LBUTTON)&& m_clickEvent)
-			m_clickEvent();
+		if (GET_KEYDOWN(Key::LBUTTON)&& m_clickDownEvent)
+			m_clickDownEvent();
 
 	}
 	else if (m_enter)
-	{
 		OnExit();
-		m_enter = false;
-	}
 }
 
 void Button::SetText(wstring text)
@@ -56,12 +49,12 @@ void Button::Refresh()
 
 void Button::OnEnter()
 {
-	if (m_enterEvent)
-		m_enterEvent();
+	m_enter = true;
 }
 
 void Button::OnExit()
 {
-	if (m_exitEvent)
-		m_exitEvent();
+	if (m_clickUpEvent)
+		m_clickUpEvent();
+	m_enter = false;
 }
