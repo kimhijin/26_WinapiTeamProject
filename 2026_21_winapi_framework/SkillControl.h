@@ -23,6 +23,7 @@ public:
 	void SetSkill(SkillType s, float cooldown,float usingCooldown, COLORREF color, COLORREF useColor);
 	void ResetSkill(SkillType s);
 	bool TryUse(SkillType s);
+	bool CanUse(SkillType s);
 	bool IsEndSkill(SkillType s);
 private:
 	void DrawRing(HDC hdc, Vector2 center, float radius, float ratio,

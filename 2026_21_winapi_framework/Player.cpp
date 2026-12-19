@@ -20,7 +20,7 @@ Player::Player()
 
 	m_skillCtr->SetSkill(SkillType::Heavy, PLAYER_WEIGHT_COOLDOWN, PLAYER_WEIGHT_DURATION, RGB(255, 80, 0), RGB(255, 80, 5));
 	m_skillCtr->SetSkill(SkillType::Dash, PLAYER_DASH_COOLDOWN, 0.f, RGB(0, 128, 0), RGB(0, 100, 0));
-	m_skillCtr->SetSkill(SkillType::Rope, 0.01f, PLAYER_ROPE_TIME, RGB(0, 150, 255), RGB(0, 100, 250));
+	m_skillCtr->SetSkill(SkillType::Rope, 1.f, PLAYER_ROPE_TIME, RGB(0, 150, 255), RGB(0, 100, 250));
 }
 
 void Player::Update()
@@ -71,24 +71,36 @@ void Player::PlayerMove()
 
 void Player::RopeControl()
 {
-	if (GET_KEYDOWN(KeyBind::GetBindKey(Action::Rope)) && m_skillCtr->TryUse(SkillType::Rope))
+	if (GET_KEYDOWN(KeyBind::GetBindKey(Action::Rope)))
 	{
-
-		Vector2 mousePos = Input::GetMousePos();
-		float length = (mousePos - GetPos()).Length();
-		Vector2 direction = mousePos - GetPos();
-		CastInfo info;
-
-		bool enemyCast = GET_SINGLE(CollisionManager)
-			->Raycast(GetPos(), direction.Normalized(), 1000, Layer::Enemy, info);
+		Vector2 dir = (Input::GetMousePos() - GetPos()).Normalized();
+		CastInfo towerInfo, enemyInfo;
 		bool tower = GET_SINGLE(CollisionManager)
-			->Raycast(GetPos(), direction.Normalized(), 1000, Layer::Obstacle, info);
-		
+			->Raycast(GetPos(), dir, 1000, Layer::Obstacle, towerInfo);
+		bool enemyCast = GET_SINGLE(CollisionManager)
+			->Raycast(GetPos(), dir, 1000, Layer::Enemy, enemyInfo);
+
+		// 둘 다 맞으면 가까운 쪽만 남긴다
+		if (tower && enemyCast)
+		{
+			if (enemyInfo.length < towerInfo.length)
+				tower = false;
+			else
+				enemyCast = false;
+		}
+
 		if (tower || enemyCast)
 		{
+			CastInfo& info = tower ? towerInfo : enemyInfo;
 			Object* target = info.col->GetOwner();
-			if (m_prevRopeTarget == target)
-				return;
+
+			if (!m_skillCtr->TryUse(SkillType::Rope))
+			{
+				if (m_prevRopeTarget == target)
+					return;
+				m_skillCtr->ResetSkill(SkillType::Rope);
+				m_skillCtr->TryUse(SkillType::Rope);
+			}
 
 			if (m_prevRopeTarget != nullptr)
 				m_prevRopeTarget->RegisterDeadEvent(nullptr);
@@ -97,7 +109,7 @@ void Player::RopeControl()
 			m_prevRopeTarget->RegisterDeadEvent([this]()
 				{
 					m_prevRopeTarget = nullptr;
-					if (m_ropeTarget == nullptr)	// 이미 로프를 놓은 상태
+					if (m_ropeTarget == nullptr)
 						return;
 					m_ropeTarget = nullptr;
 					m_ropeRb->SetIsRoping(false);
@@ -117,35 +129,24 @@ void Player::RopeControl()
 			m_ropeRb->SetRopeLength(info.length);
 			m_ropeRb->SetIsRoping(true);
 		}
-		
-	}
+	}	
+
 	if (GET_KEYUP(KeyBind::GetBindKey(Action::Rope)))
 	{
-		if (m_ropeTarget != nullptr)
-		{
-			m_ropeTarget->RegisterDeadEvent(nullptr);
-			m_ropeTarget = nullptr;
-		}
-		if (m_prevRopeTarget != nullptr)
-		{
-			m_prevRopeTarget->RegisterDeadEvent(nullptr);
-		}
-		m_skillCtr->ResetSkill(SkillType::Rope);
+		m_ropeTarget = nullptr;
+		if (!m_skillCtr->IsEndSkill(SkillType::Rope))
+			m_skillCtr->ResetSkill(SkillType::Rope);
 		m_ropeRb->SetIsRoping(false);
 	}
 	if (GET_KEY(KeyBind::GetBindKey(Action::Rope)) && m_skillCtr->IsEndSkill(SkillType::Rope))
 		m_ropeRb->SetIsRoping(false);
 
-
 	if (GET_KEY(KeyBind::GetBindKey(Action::Jump)) && !m_ropeRb->IsGrounded() && m_ropeRb->GetIsRoping())
 		m_ropeRb->DecreaseRopeLength();
 
-
 	if (m_ropeTarget != nullptr)
 		m_ropeRb->SetRopePos(m_ropeTarget->GetPos());
-
 }
-
 void Player::OnCollisionEnter(Collider* other)
 {
 	Enemy* enemy = dynamic_cast<Enemy*>(other->GetOwner());
