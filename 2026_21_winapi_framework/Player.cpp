@@ -19,8 +19,8 @@ Player::Player()
 
 
 	m_skillCtr->SetSkill(SkillType::Heavy, PLAYER_WEIGHT_COOLDOWN, PLAYER_WEIGHT_DURATION, RGB(255, 80, 0), RGB(255, 80, 5));
-	m_skillCtr->SetSkill(SkillType::Dash, PLAYER_DASH_COOLDOWN, 0.f, RGB(0, 150, 255), RGB(0, 150, 250));
-	m_skillCtr->SetSkill(SkillType::Rope, 0.01f, PLAYER_ROPE_TIME, RGB(0, 150, 255), RGB(0, 150, 250));
+	m_skillCtr->SetSkill(SkillType::Dash, PLAYER_DASH_COOLDOWN, 0.f, RGB(0, 128, 0), RGB(0, 100, 0));
+	m_skillCtr->SetSkill(SkillType::Rope, 0.01f, PLAYER_ROPE_TIME, RGB(0, 150, 255), RGB(0, 100, 250));
 }
 
 void Player::Update()
@@ -79,18 +79,28 @@ void Player::RopeControl()
 		Vector2 direction = mousePos - GetPos();
 		CastInfo info;
 
-		bool canCast = GET_SINGLE(CollisionManager)
+		bool enemyCast = GET_SINGLE(CollisionManager)
+			->Raycast(GetPos(), direction.Normalized(), 1000, Layer::Enemy, info);
+		bool tower = GET_SINGLE(CollisionManager)
 			->Raycast(GetPos(), direction.Normalized(), 1000, Layer::Obstacle, info);
-
-		if (canCast)
+		
+		if (tower)
 		{
 			m_ropeRb->SetRopePos(info.point);
+			m_ropeRb->SetRopeLength(info.length);
+			m_ropeRb->SetIsRoping(true);
+		}
+		else if (enemyCast)
+		{
+			m_ropeTarget = static_cast<Enemy*>(info.col->GetOwner());
+			m_ropeRb->SetRopePos(m_ropeTarget->GetPos());
 			m_ropeRb->SetRopeLength(info.length);
 			m_ropeRb->SetIsRoping(true);
 		}
 	}
 	if (GET_KEYUP(KeyBind::GetBindKey(Action::Rope)))
 	{
+		m_ropeTarget = nullptr;
 		m_skillCtr->ResetSkill(SkillType::Rope);
 		m_ropeRb->SetIsRoping(false);
 	}
@@ -100,6 +110,10 @@ void Player::RopeControl()
 
 	if (GET_KEY(KeyBind::GetBindKey(Action::Jump)) && !m_ropeRb->IsGrounded() && m_ropeRb->GetIsRoping())
 		m_ropeRb->DecreaseRopeLength();
+
+
+	if (m_ropeTarget != nullptr)
+		m_ropeRb->SetRopePos(m_ropeTarget->GetPos());
 }
 
 void Player::OnCollisionEnter(Collider* other)
@@ -128,5 +142,8 @@ void Player::OnCollisionEnter(Collider* other)
 	m_ropeRb->SetVelocity(vel - dir * playerSpeed);
 
 	if (approach >= PLAYER_HITSTOP_SPEED)
-		Time::HitStop(0.1f);
+	{
+		enemy->ApplyDamage(approach / PLAYER_HITSTOP_SPEED);
+		Time::HitStop(0.05f);
+	}
 }

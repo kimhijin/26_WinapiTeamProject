@@ -1,14 +1,14 @@
 #pragma once
 enum class Action : BYTE
 {
+	Left,
+	Right,
+	Up,
+	Down,
 	Jump ,
 	Heavy,
 	Dash,
 	Rope,
-	Left,
-	Up,
-	Down,
-	Right,
 	END
 };
 enum class SkillType : BYTE
@@ -31,6 +31,7 @@ enum class Layer
 	BackUI,
 	UI,
 	Text,
+	Setting,
 	END
 };
 

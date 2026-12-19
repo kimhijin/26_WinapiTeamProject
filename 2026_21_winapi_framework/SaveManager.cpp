@@ -1,10 +1,12 @@
 #include "pch.h"
 #include "SaveManager.h"
 #include "KeyBind.h"
+#include "SoundSetting.h"
+
 void SaveManager::Init()
 {
 	RegisterSaveable(SaveType::KeyBind, std::make_unique<KeyBind>());
-
+	RegisterSaveable(SaveType::Volum, std::make_unique<SoundSetting>());
 	OnLoadDatas();
 }
 
@@ -64,6 +66,8 @@ std::unique_ptr<ISaveData> SaveManager::TypeToData(SaveType type, wstring buffer
 	{
 	case SaveType::KeyBind:
 		return std::make_unique<KeyBindData>(buffer);
+	case SaveType::Volum:
+		return std::make_unique<SoundData>(buffer);
 	}
 
 	return nullptr;

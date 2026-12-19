@@ -4,6 +4,7 @@
 class RopeRigidbody;
 class SkillControl;
 struct CastInfo;
+class Enemy;
 class Player : public Object
 {
 public:
@@ -20,5 +21,7 @@ private:
 	RopeRigidbody* m_ropeRb;
 	SkillControl* m_skillCtr;
 	float m_speed = 20;
+	Enemy* m_ropeTarget = nullptr;
+
 };
 

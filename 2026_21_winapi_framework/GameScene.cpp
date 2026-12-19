@@ -8,6 +8,7 @@
 #include "CameraShake.h"
 #include "WindowBump.h"
 #include "GameOver.h"
+#include "SoundManager.h"
 
 void GameScene::Init()
 {
@@ -41,4 +42,6 @@ void GameScene::Init()
 
 	GameOver* gameOver = AddObject<GameOver>(Layer::UI);
 	gameOver->SetTower(tower);
+
+	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\InGame.mp3");
 }

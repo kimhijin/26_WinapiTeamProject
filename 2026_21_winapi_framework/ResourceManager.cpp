@@ -54,6 +54,7 @@ void ResourceManager::RegisterTextures()
 	LoadTexture(L"BomberEnemy", L"Texture\\BomberEnemy.bmp");
 	LoadTexture(L"HitSpark", L"Texture\\HitSpark.bmp");
 	LoadTexture(L"Explosion", L"Texture\\Explosion.bmp");
+	LoadTexture(L"TitlePlayer", L"Texture\\circle_pattern_row.bmp");
 }
 
 void ResourceManager::LoadTexture(const wstring& key, const wstring& path)

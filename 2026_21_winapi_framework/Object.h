@@ -64,7 +64,7 @@ public:
 	Vector2 GetSize() const { return m_size; }
 	void SetSize(Vector2 size) { m_size = size; }
 	bool IsActive() const { return m_active; }
-	void SetActive(bool active) { m_active = active; }
+	virtual void SetActive(bool active) { m_active = active; }
 	int GetZOrder() const { return m_zOrder; }
 	void SetZOrder(int z) { m_zOrder = z; }
 	void SetAngle(float deg) { m_angle = deg; }

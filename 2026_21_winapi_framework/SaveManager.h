@@ -4,7 +4,8 @@
 class ISaveable;
 enum class SaveType : BYTE
 {
-	KeyBind = 0
+	KeyBind = 0,
+	Volum = 1
 };
 class SaveManager
 {
@@ -17,6 +18,6 @@ public:
 private:
 	std::unique_ptr<ISaveData> TypeToData(SaveType type, wstring buffer);
 private:
-	std::map<SaveType, std::unique_ptr<ISaveData>> m_saveDataMap; //아래꺼도 똑같이 바꾸기
+	std::map<SaveType, std::unique_ptr<ISaveData>> m_saveDataMap; 
 	std::map<SaveType, std::unique_ptr<ISaveable>> m_saveMap;
 };

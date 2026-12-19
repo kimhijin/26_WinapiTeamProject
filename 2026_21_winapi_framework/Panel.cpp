@@ -3,6 +3,7 @@
 
 Panel::Panel()
 {
+
 }
 
 void Panel::Render(HDC hdc)

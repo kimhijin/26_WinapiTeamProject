@@ -1,7 +1,5 @@
 #include "pch.h"
 #include "KeyBind.h"
-#include "KeyBindData.h"
-inline static std::map<Action, Key> m_bindKeyMap;
 void KeyBind::OnLoadData(const ISaveData* data)
 {
 	DefaultSetting();                 // 항상 먼저

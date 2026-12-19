@@ -4,34 +4,62 @@
 #include "Text.h"
 #include "Button.h"
 #include "SceneManager.h"
+#include "SettingUI.h"
+#include "AnimationObj.h"
+#include "SoundManager.h"
 
 void TitleScene::Init()
 {
-	Text* title = AddObject<Text>(Layer::Text);
-	title->SetAnchor({ Anchor::Stretch, Anchor::Center });
-	title->SetRect({ 0, 100, 0, 200 });
-	title->SetText(L"안녕하세요");
+	m_title = AddObject<Text>(Layer::Text);
+	m_title->SetAnchor({ Anchor::LeftTop, Anchor::Center });
+	m_title->SetPivot({ 0,0.5f });
+	m_title->SetRect({ 80, 100, 200, 200 });
+	m_title->SetFontSize(100);
+	m_title->SetText(L"로디");
 
-	Button* startBtn = AddObject<Button>(Layer::UI);
-	startBtn->SetAnchor({ Anchor::Center, Anchor::Center });
-	startBtn->SetRect({ 0, 0, 200, 50 });
-	startBtn->SetText(L"시작");
-	startBtn->RegisterClickDown([this]() {LoadGameScene(); });
+	m_startBtn = AddObject<Button>(Layer::UI);
+	m_startBtn->SetAnchor({ Anchor::LeftTop, Anchor::Center });
+	m_startBtn->SetPivot({ 0,0.5f });
+	m_startBtn->SetRect({ 50, 0, 200, 50 });
+	m_startBtn->SetText(L"시작");
+	m_startBtn->RegisterClickDown([this]() {LoadGameScene(); });
 
-	Button* settingBtn = AddObject<Button>(Layer::UI);
-	settingBtn->SetAnchor({ Anchor::Center, Anchor::Center });
-	settingBtn->SetRect({ 0, -100, 200, 50 });
-	settingBtn->SetText(L"설정");
-	settingBtn->RegisterClickDown([this]() {LoadSettingScene(); });
+	m_settingBtn = AddObject<Button>(Layer::UI);
+	m_settingBtn->SetAnchor({ Anchor::LeftTop, Anchor::Center });
+	m_settingBtn->SetPivot({ 0,0.5f });
+	m_settingBtn->SetRect({ 50, -100, 200, 50 });
+	m_settingBtn->SetText(L"설정");
+	// 누를 때 열면 같은 클릭이 설정 창의 버튼에도 들어가서 뗄 때 연다
+	m_settingBtn->RegisterClickUp([this]() {OpenSettingUI(); });
+
+	AnimationObj* obj = AddObject<AnimationObj>(Layer::UI);
+	obj->SetPos({ 450, 180 });
+	obj->Init(L"TitlePlayer", { 128, 128 }, 16, 0.139f);
+	obj->SetSize({ 200,200 });	// Init이 칸 크기로 맞추니까 그 다음에
+
+	m_settingUI = AddObject<SettingUI>(Layer::Setting);
+	m_settingUI->RegisterClose([this]() {CloseSettingUI(); });
+	m_settingUI->SetActive(false);
+
+	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\bgm_rhythm.mp3");
 }
 
 void TitleScene::LoadGameScene()
 {
+	GET_SINGLE(SoundManager)->StopBGM();
+	GET_SINGLE(SoundManager)->StopBGM();
 	GET_SINGLE(SceneManager)->LoadScene(L"GameScene");
-
 }
 
-void TitleScene::LoadSettingScene()
+void TitleScene::OpenSettingUI()
 {
-	GET_SINGLE(SceneManager)->LoadScene(L"SettingScene");
+	m_startBtn->SetActive(false);
+	m_settingBtn->SetActive(false);
+	m_settingUI->SetActive(true);
+}
+
+void TitleScene::CloseSettingUI()
+{
+	m_startBtn->SetActive(true);
+	m_settingBtn->SetActive(true);
 }

@@ -1,7 +1,7 @@
 #pragma once
 #include "ISaveable.h"
-#include"SaveManager.h"
 #include "KeyBindData.h"
+
 class KeyBind : public ISaveable
 {
 public:

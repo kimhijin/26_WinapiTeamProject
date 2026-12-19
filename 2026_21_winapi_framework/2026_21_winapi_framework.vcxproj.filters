@@ -92,6 +92,9 @@
     <Filter Include="Game\Manager\SaveSystem\Datas">
       <UniqueIdentifier>{89dd712a-564a-4fd9-a99f-8d41fae6dcaa}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Game\Objects\UI">
+      <UniqueIdentifier>{732d51c1-08a5-4486-bedd-829d3083017c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="2026_21_winapi_framework.h">
@@ -268,9 +271,6 @@
     <ClInclude Include="KeyBindData.h">
       <Filter>Game\Manager\SaveSystem\Datas</Filter>
     </ClInclude>
-    <ClInclude Include="KeyBind.h">
-      <Filter>Game\99.Headers</Filter>
-    </ClInclude>
     <ClInclude Include="TitleScene.h">
       <Filter>Game\Scenes</Filter>
     </ClInclude>
@@ -282,6 +282,33 @@
     </ClInclude>
     <ClInclude Include="GameOver.h">
       <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundData.h">
+      <Filter>Game\Manager\SaveSystem\Datas</Filter>
+    </ClInclude>
+    <ClInclude Include="KeyBind.h">
+      <Filter>Game\Datas</Filter>
+    </ClInclude>
+    <ClInclude Include="SettingUI.h">
+      <Filter>Game\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundSlider.h">
+      <Filter>Game\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Text.h">
+      <Filter>Game\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Panel.h">
+      <Filter>Game\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="KeyBindElement.h">
+      <Filter>Game\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Game\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundSetting.h">
+      <Filter>Game\Datas</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -448,14 +475,41 @@
     <ClCompile Include="TitleScene.cpp">
       <Filter>Game\Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="KeyBind.cpp">
-      <Filter>Game\99.Headers</Filter>
-    </ClCompile>
     <ClCompile Include="KeyBindData.cpp">
       <Filter>Game\Manager\SaveSystem\Datas</Filter>
     </ClCompile>
     <ClCompile Include="UIElement.cpp">
       <Filter>Game\Objects</Filter>
     </ClCompile>
+    <ClCompile Include="SoundData.cpp">
+      <Filter>Game\Manager\SaveSystem\Datas</Filter>
+    </ClCompile>
+    <ClCompile Include="KeyBind.cpp">
+      <Filter>Game\Datas</Filter>
+    </ClCompile>
+    <ClCompile Include="SettingUI.cpp">
+      <Filter>Game\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundSlider.cpp">
+      <Filter>Game\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Text.cpp">
+      <Filter>Game\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Panel.cpp">
+      <Filter>Game\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="KeyBindElement.cpp">
+      <Filter>Game\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Game\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundSetting.cpp">
+      <Filter>Game\Datas</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram3.cd" />
   </ItemGroup>
 </Project>

@@ -56,7 +56,7 @@ int UIElement::GetVerPos()
 	case Anchor::RightBottom: //Bottom을 의미
 		sizeY = m_rect.bottom / 2;
 		offsetY = std::lerp(sizeY, -sizeY, m_pivot.y);
-		return  m_rect.top + offsetY;
+		return  m_parent.top + wHeight - m_rect.top + offsetY;
 	case Anchor::Center:
 		return  m_parent.top + (wHeight/2) - m_rect.top;
 	case Anchor::Stretch:
@@ -89,7 +89,7 @@ int UIElement::GetHeight()
 {
 	int wHeight = GetParentScale().y;
 
-	switch (m_anchorPresets.first)
+	switch (m_anchorPresets.second)
 	{
 	case Anchor::LeftTop://Top를 의미
 		return m_rect.bottom;

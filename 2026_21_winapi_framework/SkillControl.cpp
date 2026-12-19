@@ -23,7 +23,7 @@ void SkillControl::Render(HDC hdc)
 
     for (auto& [type, info] : m_skillMap)
     {
-        float r = bodyRadius + m_ringGap + (BYTE)type * (m_ringWidth + m_ringGap) + m_ringWidth / 2.f;
+        float r = bodyRadius + m_ringGap - (BYTE)type * (m_ringWidth + m_ringGap) + m_ringWidth / 2.f;
 
         if (!IsEndSkill(type))
         {
