@@ -64,7 +64,7 @@ void Button::SetFontSize(int size)
 
 void Button::Render(HDC hdc)
 {
-	Utils::DrawRect(hdc, GetPos(), GetSize());
+	//Utils::DrawRect(hdc, GetPos(), GetSize());
 }
 
 void Button::Refresh()

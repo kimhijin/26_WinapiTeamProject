@@ -77,6 +77,18 @@ bool SkillControl::TryUse(SkillType s)
     return true;
 }
 
+bool SkillControl::CanUse(SkillType s)
+{
+    auto iter = m_skillMap.find(s);
+    if (iter == m_skillMap.end())
+        return false;
+
+    SkillInfo& info = iter->second;
+    if (info.isUsing || info.timer > 0)
+        return false;
+    return true;
+}
+
 bool SkillControl::IsEndSkill(SkillType s)
 {
     auto iter = m_skillMap.find(s);
