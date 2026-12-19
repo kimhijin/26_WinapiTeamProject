@@ -54,6 +54,8 @@ protected:
     float m_hitFlashTimer = 0.f;
     float m_hitFlashTime = 0.1f;    // 맞았을 때 빨갛게 보이는 시간
     COLORREF m_hitFlashColor = RGB(255, 0, 0);
+    float m_hitSoundVolume = 1.f;   // 플레이어/벽에 부딪힐 때 소리 크기 (0~1)
+    float m_dieSoundVolume = 1.f;   // 죽을 때 소리 크기 (0~1)
 private:
     static inline int s_freezeCount = 0;
 };

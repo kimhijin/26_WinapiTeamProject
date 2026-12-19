@@ -4,6 +4,7 @@
 #include "Rigidbody.h"
 #include "SceneManager.h"
 #include "CameraShake.h"
+#include "SoundManager.h"
 
 BomberEnemy::BomberEnemy()
 {
@@ -60,6 +61,7 @@ void BomberEnemy::Explode()
 		explosion->Init(m_explosionRadius, m_damage);
 	}
 	CameraShake::Shake(m_explodeShakePower, m_explodeShakeTime);
+	GET_SINGLE(SoundManager)->Play("BomberExplode", m_explodeSoundVolume);
 	Destroy();
 }
 

@@ -24,4 +24,5 @@ private:
     float m_hpLerpSpeed = 5.f;
     float m_hitShakePower = 6.f;   // 공격받을 때 쉐이크
     float m_hitShakeTime = 0.2f;
+    float m_hitSoundVolume = 1.f;  // 공격받을 때 소리 크기 (0~1)
 };
