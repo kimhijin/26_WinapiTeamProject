@@ -25,7 +25,12 @@ Enemy::Enemy()
 	collider->SetTrigger(true);
 
 	m_health = AddComponent<HealthModule>();
-	m_health->SetDeadEvent([this]() { DropItem(); Destroy(); });
+	m_health->SetDeadEvent([this]()
+		{
+			GET_SINGLE(SoundManager)->Play("EnemyDie", m_dieSoundVolume);
+			DropItem();
+			Destroy();
+		});
 
 	SetStats(L"Enemy", { 32, 32 }, 3, 60.f, 20);
 }

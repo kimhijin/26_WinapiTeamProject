@@ -46,4 +46,7 @@ void GameScene::Init()
 
 	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\InGame.mp3");
 	GET_SINGLE(SoundManager)->Load("EnemyHit", L"Sound\\EnemyHit.wav");
+	GET_SINGLE(SoundManager)->Load("EnemyDie", L"Sound\\EnemyDie.wav");
+	GET_SINGLE(SoundManager)->Load("BomberExplode", L"Sound\\BomberExplode.wav");
+	GET_SINGLE(SoundManager)->Load("TowerHit", L"Sound\\TowerHit.wav");
 }

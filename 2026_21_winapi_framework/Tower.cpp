@@ -3,6 +3,7 @@
 #include "BoxCollider.h"
 #include "ResourceManager.h"
 #include "CameraShake.h"
+#include "SoundManager.h"
 
 Tower::Tower()
 {
@@ -22,6 +23,7 @@ void Tower::ApplyDamage(int damage)
 {
 	m_hp = std::max(m_hp - damage, 0);
 	CameraShake::Shake(m_hitShakePower, m_hitShakeTime);
+	GET_SINGLE(SoundManager)->Play("TowerHit", m_hitSoundVolume);
 }
 
 void Tower::Heal(int amount)
