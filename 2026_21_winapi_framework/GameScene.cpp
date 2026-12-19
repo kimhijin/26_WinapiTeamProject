@@ -23,6 +23,10 @@ void GameScene::Init()
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::DamageBlock, Layer::Player, true);		// 폭발 - 적
 	GET_SINGLE(CollisionManager)->SetLayerCollision(Layer::Player, Layer::Effect, true);		// 플레이어 - 아이템
 
+	Object* player = AddObject<Player>(Layer::Player);
+	player->SetSize({ 50,50 });
+	player->SetPos({ 200, 200 });
+
 	Tower* tower = AddObject<Tower>(Layer::Obstacle);
 	tower->SetPos({ WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 });
 	tower->SetMaxHp(500);
@@ -31,9 +35,6 @@ void GameScene::Init()
 	spawner->SetTarget(tower);
 	spawner->SetSpawnRange(200.f, 300.f);
 
-	Object* player = AddObject<Player>(Layer::Player);
-	player->SetSize({ 50,50 });
-	player->SetPos({ 200, 200 });
 
 	Object* reverseBox = AddObject<Bounds>(Layer::DamageBlock);
 

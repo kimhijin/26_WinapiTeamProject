@@ -72,8 +72,9 @@ public:
 	void Rotate(float deg) { m_angle += deg; }
 	Layer GetLayer() const { return m_layer; }
 	void SetLayer(Layer layer) { m_layer = layer; }
+	void RegisterDeadEvent(std::function<void()> deadEvent) { m_deadEvent = deadEvent; }
 	bool IsDead() const { return m_dead; }
-	void Destroy() { m_dead = true; }
+	void Destroy() { m_dead = true; if (m_deadEvent)m_deadEvent(); }
 private:
 	bool m_dead = false;
 	Layer m_layer;
@@ -83,5 +84,6 @@ private:
 	bool m_active;
 	Vector2 m_pos;
 	Vector2 m_size;
+	std::function<void()> m_deadEvent;
 };
 
