@@ -44,4 +44,5 @@ void GameScene::Init()
 	gameOver->SetTower(tower);
 
 	GET_SINGLE(SoundManager)->PlayBGM(L"Sound\\InGame.mp3");
+	GET_SINGLE(SoundManager)->Load("EnemyHit", L"Sound\\EnemyHit.wav");
 }

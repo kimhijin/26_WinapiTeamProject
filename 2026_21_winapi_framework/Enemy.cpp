@@ -11,6 +11,9 @@
 #include "WindowBump.h"
 #include "CameraShake.h"
 #include "HitSpark.h"
+#include "Player.h"
+#include "GameSettings.h"
+#include "SoundManager.h"
 
 Enemy::Enemy()
 {
@@ -118,7 +121,18 @@ void Enemy::OnCollisionEnter(Collider* other)
 		{
 			WindowBump::Bump(-normal, m_wallBump);
 			CameraShake::Shake(m_wallShakePower, m_wallShakeTime);
+			GET_SINGLE(SoundManager)->Play("EnemyHit", m_hitSoundVolume);
 		}
+		return;
+	}
+
+	// 플레이어가 밀치는 조건(Player::OnCollisionEnter)과 같을 때만 소리
+	if (Player* player = dynamic_cast<Player*>(other->GetOwner()))
+	{
+		Vector2 dir = (GetPos() - player->GetPos()).Normalized();
+		float approach = player->GetComponent<Rigidbody>()->GetVelocity().Dot(dir);
+		if (approach >= PLAYER_HIT_MIN_SPEED)
+			GET_SINGLE(SoundManager)->Play("EnemyHit", m_hitSoundVolume);
 		return;
 	}
 
