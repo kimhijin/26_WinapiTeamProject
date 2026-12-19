@@ -52,8 +52,8 @@ void Window::Create()
 {
     // 중앙 띄우기
     // 창 조절
-    DWORD style = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX
-                &~WS_SIZEBOX & ~WS_THICKFRAME;
+    // 제목 표시줄(닫기 버튼 등)과 테두리 없는 창
+    DWORD style = WS_POPUP;
 
     RECT windowRt = { 0,0, WINDOW_WIDTH * SCALE, WINDOW_HEIGHT * SCALE };
     ::AdjustWindowRect(&windowRt, style, false);
