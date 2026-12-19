@@ -21,6 +21,7 @@ private:
 	RopeRigidbody* m_ropeRb;
 	SkillControl* m_skillCtr;
 	float m_speed = 20;
+	Object* m_prevRopeTarget = nullptr;
 	Enemy* m_ropeTarget = nullptr;
 
 };
