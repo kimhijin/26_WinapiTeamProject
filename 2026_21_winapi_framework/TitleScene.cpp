@@ -13,14 +13,14 @@ void TitleScene::Init()
 	m_title = AddObject<Text>(Layer::Text);
 	m_title->SetAnchor({ Anchor::LeftTop, Anchor::Center });
 	m_title->SetPivot({ 0,0.5f });
-	m_title->SetRect({ 80, 100, 200, 200 });
+	m_title->SetRect({ 50, 80, 200, 200 });
 	m_title->SetFontSize(100);
 	m_title->SetText(L"로디");
 
 	m_startBtn = AddObject<Button>(Layer::UI);
 	m_startBtn->SetAnchor({ Anchor::LeftTop, Anchor::Center });
 	m_startBtn->SetPivot({ 0,0.5f });
-	m_startBtn->SetRect({ 50, 0, 200, 50 });
+	m_startBtn->SetRect({ 50, -20, 200, 50 });
 	m_startBtn->SetText(L"시작");
 	m_startBtn->RegisterClickDown([this]() {LoadGameScene(); });
 
