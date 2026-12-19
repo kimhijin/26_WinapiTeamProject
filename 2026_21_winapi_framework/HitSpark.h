@@ -11,4 +11,5 @@ public:
 private:
     Animator* m_anim = nullptr;
     float m_frameTime = 0.05f;   // 한 칸 보여주는 시간
+    float m_scale = 1.5f;
 };

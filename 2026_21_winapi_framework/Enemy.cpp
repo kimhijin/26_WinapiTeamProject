@@ -43,6 +43,7 @@ void Enemy::Update()
 
 	if (m_knockbackTimer > 0)
 	{
+		KeepInside();
 		m_knockbackTimer -= fDT;
 		if (m_knockbackTimer <= 0.f)
 			m_rb->SetAirDrag(0.f);
@@ -76,6 +77,24 @@ void Enemy::Act(Vector2 dirToTarget)
 	m_rb->SetVelocity(dirToTarget * m_speed);
 }
 
+// 아직 다 안 들어온 적은 벽 충돌(Enter)이 안 생겨서 밀면 그대로 나가버림 -> 바깥으로 가는 속도를 뒤집는다
+void Enemy::KeepInside()
+{
+	const RECT& bump = WindowBump::GetBump();
+	float left = -(float)bump.left / SCALE;
+	float right = WINDOW_WIDTH + (float)bump.right / SCALE;
+	float top = -(float)bump.top / SCALE;
+	float bottom = WINDOW_HEIGHT + (float)bump.bottom / SCALE;
+
+	Vector2 pos = GetPos();
+	Vector2 v = m_rb->GetVelocity();
+	if ((pos.x < left && v.x < 0.f) || (pos.x > right && v.x > 0.f))
+		v.x = -v.x;
+	if ((pos.y < top && v.y < 0.f) || (pos.y > bottom && v.y > 0.f))
+		v.y = -v.y;
+	m_rb->SetVelocity(v);
+}
+
 void Enemy::Knockback(Vector2 impulse)
 {
 	// 원래 속도는 지우고 새로 튕긴다 (안 지우면 벽에 반사돼도 밖으로 날아가던 속도가 남음)
@@ -103,10 +122,20 @@ void Enemy::OnCollisionEnter(Collider* other)
 		return;
 	}
 
+	// 넉백 중에는 타워에 닿아도 무시
 	Tower* tower = dynamic_cast<Tower*>(other->GetOwner());
-	if (tower == nullptr)
+	if (tower == nullptr || IsKnockback())
 		return;
 	OnReachTower(tower);
+}
+
+// 넉백이 끝났을 때 아직 타워와 겹쳐 있으면 Enter 가 다시 안 불리니까 여기서 처리
+void Enemy::OnCollisionStay(Collider* other)
+{
+	if (IsDead() || IsKnockback())
+		return;
+	if (Tower* tower = dynamic_cast<Tower*>(other->GetOwner()))
+		OnReachTower(tower);
 }
 
 void Enemy::OnReachTower(Tower* tower)
