@@ -4,6 +4,7 @@
 #include "Button.h"
 #include "SceneManager.h"
 #include "CameraShake.h"
+#include "SoundManager.h"
 
 GameOver::GameOver()
 {
@@ -42,6 +43,10 @@ void GameOver::Show()
 	retry->SetRect({ -70, -70, 120, 30 });
 	retry->SetText(L"다시하기");
 	retry->RegisterClickDown([]() { GET_SINGLE(SceneManager)->LoadScene(L"GameScene"); });
+
+
+	GET_SINGLE(SoundManager)->Play("FAHHH", 1);
+	GET_SINGLE(SoundManager)->StopBGM();
 }
 
 void GameOver::Render(HDC hdc)

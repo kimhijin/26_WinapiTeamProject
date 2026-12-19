@@ -165,7 +165,6 @@
     <ClInclude Include="Panel.h" />
     <ClInclude Include="SaveManager.h" />
     <ClInclude Include="SettingUI.h" />
-    <ClInclude Include="SettingButton.h" />
     <ClInclude Include="SkillControl.h" />
     <ClInclude Include="SoundData.h" />
     <ClInclude Include="SoundSetting.h" />

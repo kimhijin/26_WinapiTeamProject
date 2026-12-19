@@ -25,7 +25,10 @@ std::string SoundManager::ToFullPath(const std::wstring& relativePath)
 
 void SoundManager::RegisterSound()
 {
-    //Load("bgm", L"Sound\\Farm_BGM.mp3", false, 3);
+    Load("Click", L"Sound\\Click.mp3", false, 2);
+    Load("Rope", L"Sound\\Rope.mp3", false, 2);
+    Load("Dash", L"Sound\\Dash.wav", false, 2);
+    Load("FAHHH", L"Sound\\FAHHH.mp3", false, 2);
     //// 동시에 3개까지
     //Load("shoot", L"Sound\\PlayerShoot.mp3", false, 3);
 

@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "TitleScene.h"
 #include "UIElement.h"
-#include "Text.h"
+#include "Panel.h"
 #include "Button.h"
 #include "SceneManager.h"
 #include "SettingUI.h"
@@ -10,17 +10,17 @@
 
 void TitleScene::Init()
 {
-	m_title = AddObject<Text>(Layer::Text);
+	m_title = AddObject<Panel>(Layer::UI);
 	m_title->SetAnchor({ Anchor::LeftTop, Anchor::Center });
 	m_title->SetPivot({ 0,0.5f });
-	m_title->SetRect({ 50, 80, 200, 200 });
-	m_title->SetFontSize(100);
-	m_title->SetText(L"로디");
+	m_title->SetRect({ 30, 80, 240, 138 });	// Logo.bmp 비율(520x300)에 맞춤
+	m_title->SetTexture(L"Logo");
 
 	m_startBtn = AddObject<Button>(Layer::UI);
 	m_startBtn->SetAnchor({ Anchor::LeftTop, Anchor::Center });
 	m_startBtn->SetPivot({ 0,0.5f });
 	m_startBtn->SetRect({ 50, -20, 200, 50 });
+	m_startBtn->SetTexture(L"Button");
 	m_startBtn->SetText(L"시작");
 	m_startBtn->RegisterClickDown([this]() {LoadGameScene(); });
 
@@ -28,8 +28,8 @@ void TitleScene::Init()
 	m_settingBtn->SetAnchor({ Anchor::LeftTop, Anchor::Center });
 	m_settingBtn->SetPivot({ 0,0.5f });
 	m_settingBtn->SetRect({ 50, -100, 200, 50 });
+	m_settingBtn->SetTexture(L"Button");
 	m_settingBtn->SetText(L"설정");
-	// 누를 때 열면 같은 클릭이 설정 창의 버튼에도 들어가서 뗄 때 연다
 	m_settingBtn->RegisterClickUp([this]() {OpenSettingUI(); });
 
 	AnimationObj* obj = AddObject<AnimationObj>(Layer::UI);

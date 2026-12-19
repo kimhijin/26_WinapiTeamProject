@@ -1,11 +1,11 @@
 #include "pch.h"
 #include "SoundSlider.h"
 #include "SceneManager.h"
-#include "SettingButton.h"
+#include "Button.h"
 #include "Panel.h"
 
 // 로프에 매달린 플레이어 모양의 손잡이
-class SliderHandle : public SettingButton
+class SliderHandle : public Button
 {
 public:
 	void Render(HDC hdc) override { Utils::DrawEllipse(hdc, GetPos(), GetSize()); }
@@ -18,9 +18,9 @@ SoundSlider::SoundSlider()
 	m_line = scene->AddObject<Panel>(Layer::Setting);
 	m_line->SetAnchor({ Anchor::Center, Anchor::LeftTop });
 	m_line->SetPivot({ 0.5f, 1.f });
-	m_line->SetZOrder(SettingZ::Line);
+	m_line->SetZOrder(4);
 	m_handle = scene->AddObject<SliderHandle>(Layer::Setting);
-	m_handle->SetZOrder(SettingZ::Handle);
+	m_handle->SetZOrder(5);
 	m_handle->SetAnchor({ Anchor::Center, Anchor::LeftTop });
 	m_handle->SetPivot({ 0.5f, 1.f });
 	m_handle->RegisterClickDown([this]() {HandleClickDown(); });

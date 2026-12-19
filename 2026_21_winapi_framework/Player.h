@@ -23,6 +23,7 @@ private:
 	float m_speed = 20;
 	Object* m_prevRopeTarget = nullptr;
 	Enemy* m_ropeTarget = nullptr;
+	Texture* m_tex;
 
 };
 

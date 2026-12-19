@@ -6,7 +6,9 @@
 #include "GameSettings.h"
 #include "SkillControl.h"
 #include "Enemy.h"
+#include "ResourceManager.h"
 #include "KeyBind.h"
+#include "SoundManager.h"
 
 Player::Player()
 {
@@ -21,6 +23,8 @@ Player::Player()
 	m_skillCtr->SetSkill(SkillType::Heavy, PLAYER_WEIGHT_COOLDOWN, PLAYER_WEIGHT_DURATION, RGB(255, 80, 0), RGB(255, 80, 5));
 	m_skillCtr->SetSkill(SkillType::Dash, PLAYER_DASH_COOLDOWN, 0.f, RGB(0, 128, 0), RGB(0, 100, 0));
 	m_skillCtr->SetSkill(SkillType::Rope, 1.f, PLAYER_ROPE_TIME, RGB(0, 150, 255), RGB(0, 100, 250));
+
+	m_tex = GET_SINGLE(ResourceManager)->GetTexture(L"Player");
 }
 
 void Player::Update()
@@ -33,7 +37,7 @@ void Player::Update()
 
 void Player::Render(HDC hdc)
 {
-	Utils::DrawEllipse(hdc, GetPos(), GetSize());
+	Utils::DrawTexture(hdc, m_tex, GetPos(), GetSize());
 
 	if (m_ropeRb->GetIsRoping())
 		Utils::DrawLine(hdc, GetPos(), m_ropeRb->GetRopePos());
@@ -58,7 +62,10 @@ void Player::PlayerMove()
 	{
 		Vector2 dir = (Input::GetMousePos() - GetPos()).Normalized();
 		if (dir.LengthSquared() > 0.f && m_skillCtr->TryUse(SkillType::Dash))
+		{
 			m_ropeRb->AddImpulse(dir * PLAYER_DASH_POWER * m_ropeRb->GetMass());
+			GET_SINGLE(SoundManager)->Play("Dash", 1);
+		}
 	}
 
 	if (GET_KEYDOWN(KeyBind::GetBindKey(Action::Heavy)) && m_skillCtr->TryUse(SkillType::Heavy))
@@ -128,6 +135,8 @@ void Player::RopeControl()
 			}
 			m_ropeRb->SetRopeLength(info.length);
 			m_ropeRb->SetIsRoping(true);
+
+			GET_SINGLE(SoundManager)->Play("Rope", 1);
 		}
 	}	
 

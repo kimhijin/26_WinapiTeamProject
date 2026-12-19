@@ -1,25 +1,19 @@
 #include "pch.h"
 #include "Button.h"
 #include "BoxCollider.h"
-#include "SceneManager.h"
-#include "Text.h"
+#include "SoundManager.h"
+#include "ResourceManager.h"
 
 Button::Button()
-	: Button(Layer::Text, 0)
 {
-}
-
-Button::Button(Layer textLayer, int textZOrder)
-{
-	m_text = GET_SINGLE(SceneManager)->GetCurScene()->AddObject<Text>(textLayer);
-	m_text->SetZOrder(textZOrder);
-	m_text->SetParentScale(Utils::MakeRect(GetPos(), GetSize()));
-	m_text->SetAnchor({ Anchor::Stretch, Anchor::Stretch });
-	m_text->SetRect({ 0,0,0,0 });
-
 	m_col = AddComponent<BoxCollider>();
 	m_col->SetTrigger(true);
+}
 
+Button::~Button()
+{
+	if (m_font != nullptr)
+		::DeleteObject(m_font);
 }
 
 void Button::Update()
@@ -29,6 +23,7 @@ void Button::Update()
 		if (GET_KEYDOWN(Key::LBUTTON))
 		{
 			// 이벤트 안에서 버튼이 꺼질 수 있으니 먼저 표시
+			GET_SINGLE(SoundManager)->Play("Click", 1);
 			m_click = true;
 			if (m_clickDownEvent)
 				m_clickDownEvent();
@@ -45,30 +40,38 @@ void Button::Update()
 void Button::SetActive(bool active)
 {
 	UIElement::SetActive(active);
-	m_text->SetActive(active);
 
 	if (!active)
 		m_click = false;
 }
 
-void Button::SetText(wstring text)
+void Button::SetTexture(wstring key)
 {
-	if (m_text == nullptr) return; m_text->SetText(text);
+	m_tex = GET_SINGLE(ResourceManager)->GetTexture(key);
 }
 
 void Button::SetFontSize(int size)
 {
-	if (m_text == nullptr) return;
-	m_text->SetFontSize(size);
+	if (m_font != nullptr)
+		::DeleteObject(m_font);
+
+	m_font = ::CreateFont(size, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
+		OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"Arial");
 }
 
 void Button::Render(HDC hdc)
 {
-	Utils::DrawRect(hdc, GetPos(), GetSize());
-}
+	if (m_tex != nullptr)
+		Utils::DrawTexture(hdc, m_tex, GetPos(), GetSize());
+	else
+		Utils::DrawRect(hdc, GetPos(), GetSize());
 
-void Button::Refresh()
-{
-	UIElement::Refresh();
-	m_text->SetParentScale(Utils::MakeRect(GetPos(), GetSize()));
+	HFONT oldFont = nullptr;
+	if (m_font != nullptr)
+		oldFont = (HFONT)::SelectObject(hdc, m_font);
+
+	Utils::DrawTextColorBox(hdc, GetPos(), GetSize(), m_text, RGB(25, 25, 25));
+
+	if (oldFont != nullptr)
+		::SelectObject(hdc, oldFont);
 }

@@ -1,18 +1,19 @@
 #include "pch.h"
 #include "KeyBindElement.h"
 #include "SceneManager.h"
-#include "SettingButton.h"
+#include "Button.h"
 #include "Text.h"
 
 KeyBindElement::KeyBindElement()
 {
 	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
-	m_btn = scene->AddObject<SettingButton>(Layer::Setting);
-	m_btn->SetZOrder(SettingZ::Element);
+	m_btn = scene->AddObject<Button>(Layer::Setting);
+	m_btn->SetZOrder(3);
 	m_btn->SetAnchor({ Anchor::Center, Anchor::RightBottom });
 	m_btn->SetPivot({ 0.5f, 1.f });
+	m_btn->SetTexture(L"Button");
 	m_title = scene->AddObject<Text>(Layer::Setting);
-	m_title->SetZOrder(SettingZ::Text);
+	m_title->SetZOrder(4);
 	m_title->SetAnchor({ Anchor::Stretch, Anchor::RightBottom });
 	m_title->SetPivot({ 0.5f, 1.f });
 }

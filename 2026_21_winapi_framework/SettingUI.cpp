@@ -6,7 +6,7 @@
 #include "SoundSlider.h"
 #include "KeyBindElement.h"
 #include "Panel.h"
-#include "SettingButton.h"
+#include "Button.h"
 #include "Text.h"
 #include "SoundSetting.h"
 
@@ -38,10 +38,11 @@ SettingUI::SettingUI()
 	SetKeyBindUI();
 	SetSoundUI();
 
-	m_closeBtn = GET_SINGLE(SceneManager)->GetCurScene()->AddObject<SettingButton>(Layer::Setting);
-	m_closeBtn->SetZOrder(SettingZ::Element);
+	m_closeBtn = GET_SINGLE(SceneManager)->GetCurScene()->AddObject<Button>(Layer::Setting);
+	m_closeBtn->SetZOrder(3);
 	m_closeBtn->SetAnchor({ Anchor::RightBottom, Anchor::LeftTop });
 	m_closeBtn->SetPivot({ 0.f, 1.f });
+	m_closeBtn->SetTexture(L"Button");
 	m_closeBtn->SetText(L"X");
 	m_closeBtn->RegisterClickDown([this]() {Close(); });
 
@@ -86,7 +87,7 @@ void SettingUI::Update()
 
 void SettingUI::Render(HDC hdc)
 {
-	Utils::DrawRect(hdc, GetPos(), GetSize());
+	Utils::FillColorRect(hdc, GetPos(), GetSize(), RGB(255, 250, 200));
 }
 
 void SettingUI::Refresh()
@@ -105,7 +106,7 @@ void SettingUI::Refresh()
 
 	constexpr int COLUMN = 4;
 	constexpr int GAP_X = 66;
-	constexpr int GAP_Y = 62;
+	constexpr int GAP_Y = 80;
 	for (int i = 0; i < (int)m_keyElements.size(); ++i)
 	{
 		// Center 앵커는 left가 클수록 왼쪽
@@ -171,12 +172,12 @@ void SettingUI::SetKeyBindUI()
 	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
 
 	m_keyPanel = scene->AddObject<Panel>(Layer::Setting);
-	m_keyPanel->SetZOrder(SettingZ::Panel);
+	m_keyPanel->SetZOrder(1);
 	m_keyPanel->SetAnchor({ Anchor::LeftTop, Anchor::Stretch });
 	m_keyPanel->SetPivot({ 0.f, 0.5f });
 
 	m_keyTitle = scene->AddObject<Text>(Layer::Setting);
-	m_keyTitle->SetZOrder(SettingZ::Title);
+	m_keyTitle->SetZOrder(2);
 	m_keyTitle->SetAnchor({ Anchor::Stretch, Anchor::LeftTop });
 	m_keyTitle->SetPivot({ 0.5f, 1.f });
 	m_keyTitle->SetText(L"키바인드");
@@ -187,7 +188,7 @@ void SettingUI::SetKeyBindUI()
 		Action action = (Action)i;
 
 		KeyBindElement* element = scene->AddObject<KeyBindElement>(Layer::Setting);
-		element->SetZOrder(SettingZ::Element);
+		element->SetZOrder(3);
 		element->SetAnchor({ Anchor::Center, Anchor::LeftTop });
 		element->SetPivot({ 0.5f, 1.f });
 		element->Init(action, KeyBind::GetBindKey(action));
@@ -195,10 +196,11 @@ void SettingUI::SetKeyBindUI()
 		m_keyElements.push_back(element);
 	}
 
-	m_resetBtn = scene->AddObject<SettingButton>(Layer::Setting);
-	m_resetBtn->SetZOrder(SettingZ::Element);
+	m_resetBtn = scene->AddObject<Button>(Layer::Setting);
+	m_resetBtn->SetZOrder(3);
 	m_resetBtn->SetAnchor({ Anchor::Center, Anchor::RightBottom });
 	m_resetBtn->SetPivot({ 0.5f, 1.f });
+	m_resetBtn->SetTexture(L"Button");
 	m_resetBtn->SetText(L"초기화");
 	m_resetBtn->RegisterClickDown([this]() {ResetKeyBind(); });
 }
@@ -208,12 +210,12 @@ void SettingUI::SetSoundUI()
 	Scene* scene = GET_SINGLE(SceneManager)->GetCurScene();
 
 	m_soundPanel = scene->AddObject<Panel>(Layer::Setting);
-	m_soundPanel->SetZOrder(SettingZ::Panel);
+	m_soundPanel->SetZOrder(1);
 	m_soundPanel->SetAnchor({ Anchor::RightBottom, Anchor::Stretch });
 	m_soundPanel->SetPivot({ 0.f, 0.5f });
 
 	m_soundTitle = scene->AddObject<Text>(Layer::Setting);
-	m_soundTitle->SetZOrder(SettingZ::Title);
+	m_soundTitle->SetZOrder(2);
 	m_soundTitle->SetAnchor({ Anchor::Stretch, Anchor::LeftTop });
 	m_soundTitle->SetPivot({ 0.5f, 1.f });
 	m_soundTitle->SetText(L"사운드 설정");
@@ -226,7 +228,7 @@ void SettingUI::SetSoundUI()
 SoundSlider* SettingUI::CreateSlider(const wstring& label, int volume, std::function<void(int)> setVolume)
 {
 	SoundSlider* slider = GET_SINGLE(SceneManager)->GetCurScene()->AddObject<SoundSlider>(Layer::Setting);
-	slider->SetZOrder(SettingZ::Element);
+	slider->SetZOrder(3);
 	slider->SetAnchor({ Anchor::Center, Anchor::Stretch });
 	slider->SetLabel(label);
 	slider->SetValue(volume);
